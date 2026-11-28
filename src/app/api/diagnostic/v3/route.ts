@@ -17,9 +17,29 @@ import {
 } from "@/lib/diagnostic-v3/service";
 import { bookingOffer } from "@/lib/diagnostic-v3/booking";
 import { runTransitionCheck } from "@/lib/diagnostic-v3/watchdog";
+import {
+  captureFunnelEvent,
+  anonymousDistinctId,
+} from "@/lib/analytics/posthog-server";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 const COOKIE = "diagnostic_v3_session";
+
+/** Fire a V3 funnel event with an HMAC-derived anonymous ID (never the raw session id). */
+async function funnel(
+  event: "diagnostic_started" | "diagnostic_completed" | "booking_offered",
+  sessionId: string | null | undefined,
+  extra: { persona?: string } = {},
+) {
+  const secret = process.env.POSTHOG_IDENTITY_SECRET?.trim();
+  if (!secret) return; // fail closed: no identity secret, no event
+  const distinctId = await anonymousDistinctId(sessionId, secret);
+  await captureFunnelEvent({
+    event,
+    distinctId,
+    properties: { route: "/api/diagnostic/v3", ...extra },
+  });
+}
 const options = {
   httpOnly: true,
   secure: process.env.NODE_ENV === "production",
@@ -137,6 +157,7 @@ export async function POST(req: NextRequest) {
           s.stage = "answering";
           event(s, "start");
           await save(store, s, expected);
+          await funnel("diagnostic_started", s.id);
         }
         scheduleWatchdog(s.id);
         return json({ session: publicSession(s) });
@@ -147,6 +168,7 @@ export async function POST(req: NextRequest) {
       event(s, "view");
       event(s, "start");
       await store.create(s, newAuth);
+      await funnel("diagnostic_started", s.id);
       scheduleWatchdog(s.id);
       const r = json({ session: publicSession(s) });
       r.cookies.set(COOKIE, newAuth, options);
@@ -164,6 +186,9 @@ export async function POST(req: NextRequest) {
         bookingOffer() &&
         ["conversation", "conversation_override"].includes(s.scoring.route),
       );
+      if (bookingCard && !s.events.some((key) => key.endsWith(":booking_cta_shown"))) {
+        await funnel("booking_offered", s.id);
+      }
       const names = s.stage === "full"
         ? ["full_result_view", ...(!s.qualification && !s.qualification_skipped ? ["qualification_shown"] : []), ...(bookingCard ? ["booking_cta_shown", "booking_card_position:top", "booking_card_position:bottom"] : []), ...(s.events.some((key) => key.includes(":return_link_opened")) ? ["restored_result_shown"] : [])]
         : s.stage === "partial"
@@ -193,6 +218,7 @@ export async function POST(req: NextRequest) {
       return r;
     }
     s = await act(store, s, input);
+    const mailWasQueued = s.mail === "queued";
     if (shouldAutoSendSummary(input.action, s)) {
       s = await act(store, s, {
         action: "summary",
@@ -201,6 +227,9 @@ export async function POST(req: NextRequest) {
       s = await deliverSummary(store, s, req.nextUrl.origin, auth!);
     } else if (input.action === "summary")
       s = await deliverSummary(store, s, req.nextUrl.origin, auth!);
+    if (mailWasQueued && (s.mail === "sent" || s.mail === "simulated")) {
+      await funnel("diagnostic_completed", s.id);
+    }
     scheduleWatchdog(s.id);
     const r = json({ session: publicSession(s) });
     if (s.identity)
