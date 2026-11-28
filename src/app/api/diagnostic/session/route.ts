@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { captureFunnelEvent } from "@/lib/analytics/posthog-server";
 import { getDiagnosticSessionRepository } from "@/lib/diagnostic-funnel/repository";
 import type { DiagnosticSourceMetadata } from "@/lib/diagnostic-funnel/types";
 
@@ -22,6 +23,12 @@ export async function POST(request: Request) {
   if (!sessionSource) return NextResponse.json({ error: "Invalid source metadata." }, { status: 400 });
 
   const session = await getDiagnosticSessionRepository().create({ source: sessionSource, status: "started", answers: {} });
+  // Coarse funnel event only: the anonymous session id plus a route name.
+  await captureFunnelEvent({
+    event: "diagnostic_started",
+    distinctId: session.id,
+    properties: { route: "/api/diagnostic/session" },
+  });
   const response = NextResponse.json({ session }, { status: 201, headers: { "Cache-Control": "no-store" } });
   response.cookies.set("diagnostic_session_id", session.id, {
     httpOnly: true,

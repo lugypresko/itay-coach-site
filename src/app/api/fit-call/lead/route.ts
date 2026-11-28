@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 
+import { captureFunnelEvent } from "@/lib/analytics/posthog-server";
 import {
   buildLeadQualification,
   validateLeadQualification,
@@ -76,11 +77,27 @@ export async function POST(request: Request) {
         replyTo: lead.workEmail,
       });
       if (diagnosticSession) await repository.update(diagnosticSession.id, { status: "fit_call_submitted" });
+      // Coarse funnel event only: persona enum, route, anonymous session id.
+      // Never name, email, company or challenge text.
+      await captureFunnelEvent({
+        event: "fit_call_submitted",
+        distinctId: diagnosticSession?.id ?? sessionId,
+        properties: { persona: lead.persona, route: "/api/fit-call/lead" },
+      });
       return NextResponse.json({ ok: true, persona: lead.persona, deliveryMode: result.mode });
     } catch (error) {
       // The lead is already durable in the Production repository. Do not turn
       // a missing/broken notification provider into a lost conversion.
       console.error("Fit call notification failed after durable save", error);
+      await captureFunnelEvent({
+        event: "fit_call_failed",
+        distinctId: diagnosticSession?.id ?? sessionId,
+        properties: {
+          persona: lead.persona,
+          route: "/api/fit-call/lead",
+          reason_codes: [error instanceof Error ? error.constructor.name : "UnknownError"],
+        },
+      });
       if (diagnosticSession) await repository.update(diagnosticSession.id, { status: "fit_call_submitted" });
       return NextResponse.json({ ok: true, persona: lead.persona, deliveryMode: "stored", notification: "pending" }, { status: 202 });
     }
