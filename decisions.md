@@ -365,3 +365,12 @@ This file is the project’s single append-only decision record. New decisions a
 - Decision: Fast UX defaults on through `DIAGNOSTIC_V3_FAST_UX` (`false` restores the slower path) and is no longer derived from `VERCEL_ENV=preview`. Preview-only QA banners stay gated on `VERCEL_ENV=preview`. The Ziv Baruch quote is one shared constant on the homepage and under the diagnostic hero. Conversation routes show a 75-minute online booking card with three deliverables and no price. The summary email sends once after identify. The free fit call is not added to this card.
 - Context: Owner direction on `2026-11-04`; `docs/contracts/diagnostic-v3-operations.md`; `docs/contracts/diagnostic-v3.md`; `docs/evidence/campaign-claim-ledger.md` C014 and C015; `src/lib/diagnostic-v3/fast-ux.ts`; `src/lib/diagnostic-v3/booking.ts`; `src/lib/social-proof.ts`.
 - Rollback: Set `DIAGNOSTIC_V3_FAST_UX=false` for the slower path. Set `DIAGNOSTIC_V3_BOOKING_DURATION_MIN` empty or `off` to hide the card. No database migration.
+
+
+## DEC-20261128-POSTHOG — PostHog server-side funnel telemetry, fail closed
+- Date: 2026-11-28
+- Status: implementation pending external verification
+- Context: `docs/contracts/analytics-contract.md`; `src/lib/analytics/posthog-server.ts`; PR #16 and Codex P1 review on exported diagnostic session IDs.
+- Decision: Instrument four server-side funnel transitions through PostHog EU, but never export the diagnostic session ID because it grants API access. Derive a stable one-way telemetry ID with HMAC-SHA256 and a separately managed `POSTHOG_IDENTITY_SECRET`. Without both `POSTHOG_KEY` and the identity secret, capture remains disabled. No names, email, free-text answers, cookies, raw session IDs, or raw IPs are sent as properties; PostHog person profiles are disabled for these anonymous events. Use configurable `POSTHOG_HOST` for the regional ingestion endpoint.
+- Limitations: Production Vercel environment variable access returned 403, so configuration and event ingestion remain unverified. The wider attribution funnel (landing page, source/UTM, diagnostic views and qualified attended calls) is not yet implemented. Previous PR #16 did not meet the existing analytics-contract event-name/payload policy; reconcile that contract separately before production activation.
+- Release gate: Security review, contract consistency, tests, valid PostHog project token, env configuration, an observed real captured event and explicit production approval are required before release.
