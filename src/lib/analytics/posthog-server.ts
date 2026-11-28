@@ -38,6 +38,7 @@ export type FunnelEventName =
   | "diagnostic_completed"
   | "diagnostic_result_viewed"
   | "diagnostic_qualification_submitted"
+  | "diagnostic_qualification_skipped"
   | "booking_offered"
   | "booking_clicked"
   | "fit_call_submitted"
