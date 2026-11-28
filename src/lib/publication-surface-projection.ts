@@ -285,17 +285,11 @@ function buildStaticFallbackEntries(origin: string): PublicationSurfaceEntry[] {
   const entries: PublicationSurfaceEntry[] = canonicalAuthorityPages.flatMap((page) => {
     const spec = publicContentSectionSpecs.find((candidate) => candidate.section === page.section);
     if (!spec) return [];
-    const record =
-      getStaticPublicContentCatalogEntry(page.section, page.slug) ??
-      ({
-        title: page.title,
-        slug: page.slug,
-        excerpt: page.description,
-        content: page.description,
-        seoDescription: page.description,
-        status: "published",
-        publishedAt: "2026-01-01T00:00:00.000Z",
-      } as const);
+    // Only advertise a canonical page the static surface can actually render.
+    // Synthesizing a record for a page with no catalog entry put a URL in
+    // sitemap.xml that has no route content behind it and answers 404.
+    const record = getStaticPublicContentCatalogEntry(page.section, page.slug);
+    if (!record) return [];
     return [buildPublicContentSurfaceEntry({ spec, record, origin, trustStaticApproval: true })];
   });
 

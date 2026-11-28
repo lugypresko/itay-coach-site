@@ -60,7 +60,14 @@ describe("robots and sitemap", () => {
     expect(sitemapEntries.every((entry) => entry.lastModified instanceof Date)).toBe(true);
     expect(new Set(sitemapEntries.map((entry) => String(entry.lastModified))).size).toBeGreaterThan(1);
 
-    expect(sitemapPathnames).toEqual(expect.arrayContaining(getPublicAuthoritySitemapPathnames()));
+    // /entities/itay-foyerstein has no renderable page, so the sitemap must not
+    // advertise it even though the canonical registry lists it.
+    expect(sitemapPathnames).not.toContain("/entities/itay-foyerstein");
+    expect(sitemapPathnames).toEqual(
+      expect.arrayContaining(
+        getPublicAuthoritySitemapPathnames().filter((pathname) => pathname !== "/entities/itay-foyerstein"),
+      ),
+    );
 
     expect(sitemapPathnames).toContain("/");
     expect(sitemapPathnames).not.toContain("/engineering-manager-coach");
