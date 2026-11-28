@@ -180,6 +180,7 @@ export async function POST(req: NextRequest) {
       event(s, "view");
       event(s, "start");
       await store.create(s, newAuth);
+      await funnel("diagnostic_opened", s.id);
       await funnel("diagnostic_started", s.id);
       scheduleWatchdog(s.id);
       const r = json({ session: publicSession(s) });
@@ -238,6 +239,8 @@ export async function POST(req: NextRequest) {
     // mail never changes whether the assessment itself was completed.
     const wasComplete = s.stage === "full";
     const hadCompleteAnswers = complete(s.answers);
+    const hadPartialRead = s.partial?.answer_revision === s.answer_revision;
+    const hadIdentity = Boolean(s.identity);
     s = await act(store, s, input);
     if (shouldAutoSendSummary(input.action, s)) {
       s = await act(store, s, {
@@ -251,9 +254,9 @@ export async function POST(req: NextRequest) {
     // identity fields, or raw diagnostic session IDs to PostHog.
     if (input.action === "answers" && !hadCompleteAnswers && complete(s.answers))
       await funnel("diagnostic_questions_completed", s.id);
-    if (input.action === "partial" && s.stage === "partial")
+    if (input.action === "partial" && !hadPartialRead && s.stage === "partial")
       await funnel("diagnostic_first_read_ready", s.id);
-    if (input.action === "identify" && s.identity)
+    if (input.action === "identify" && !hadIdentity && s.identity)
       await funnel("diagnostic_identity_submitted", s.id);
     if (input.action === "qualification" && (s.qualification || s.qualification_skipped))
       await funnel("diagnostic_qualification_submitted", s.id, { persona: s.scoring.route });
