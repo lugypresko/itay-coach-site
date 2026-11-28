@@ -16,7 +16,7 @@
  */
 
 /** PostHog EU cloud for this project. */
-export const POSTHOG_CAPTURE_HOST = "https://eu.i.posthog.com";
+export const POSTHOG_CAPTURE_HOST = process.env.POSTHOG_HOST?.trim() || "https://eu.i.posthog.com";
 
 /** Hard ceiling for a capture round trip. */
 export const POSTHOG_CAPTURE_TIMEOUT_MS = 2000;
@@ -65,13 +65,17 @@ function safeProperties(input: FunnelEventProperties | undefined): Record<string
 }
 
 /**
- * The existing anonymous session id, or a random UUID when the visitor has no
- * session yet. Never an email, never a name.
+ * Derive an analytics-only identifier with a secret HMAC key. The original
+ * diagnostic session id grants access to diagnostic APIs and MUST NOT leave
+ * our backend. Different deployment environments should use different secrets.
  */
-export function anonymousDistinctId(sessionId?: string | null): string {
-  const value = typeof sessionId === "string" ? sessionId.trim() : "";
-  if (value) return value;
-  return globalThis.crypto.randomUUID();
+export async function anonymousDistinctId(sessionId: string | null | undefined, secret: string): Promise<string> {
+  const id = typeof sessionId === "string" ? sessionId.trim() : "";
+  if (!id) return globalThis.crypto.randomUUID();
+  const encoder = new TextEncoder();
+  const key = await globalThis.crypto.subtle.importKey("raw", encoder.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const signature = new Uint8Array(await globalThis.crypto.subtle.sign("HMAC", key, encoder.encode(`posthog:v1:${id}`)));
+  return `anon_${Array.from(signature, (byte) => byte.toString(16).padStart(2, "0")).join("")}`;
 }
 
 /**
@@ -84,19 +88,22 @@ export async function captureFunnelEvent(input: {
   properties?: FunnelEventProperties;
 }): Promise<void> {
   const apiKey = process.env.POSTHOG_KEY?.trim();
-  if (!apiKey) return;
+  const identityKey = process.env.POSTHOG_IDENTITY_SECRET?.trim();
+  // Fail closed: emitting raw diagnostic session IDs violates the analytics contract.
+  if (!apiKey || !identityKey) return;
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), POSTHOG_CAPTURE_TIMEOUT_MS);
   try {
+    const distinctId = await anonymousDistinctId(input.distinctId, identityKey);
     await fetch(`${POSTHOG_CAPTURE_HOST}/capture/`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         api_key: apiKey,
         event: input.event,
-        distinct_id: anonymousDistinctId(input.distinctId),
-        properties: safeProperties(input.properties),
+        distinct_id: distinctId,
+        properties: { ...safeProperties(input.properties), $process_person_profile: false },
         timestamp: new Date().toISOString(),
       }),
       signal: controller.signal,
