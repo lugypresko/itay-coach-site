@@ -64,6 +64,42 @@ describe("posthog-server privacy and fail-closed", () => {
     expect(sent.properties.route).toBe("/api/diagnostic/v3");
   });
 
+  it("captures every canonical funnel step with one stable anonymous ID and no PII", async () => {
+    vi.stubEnv("POSTHOG_KEY", "phc_test");
+    vi.stubEnv("POSTHOG_IDENTITY_SECRET", "identity-secret");
+    const calls = captureFetch();
+    const stages = [
+      "diagnostic_opened",
+      "diagnostic_started",
+      "diagnostic_questions_completed",
+      "diagnostic_first_read_ready",
+      "diagnostic_first_read_viewed",
+      "diagnostic_identity_submitted",
+      "diagnostic_completed",
+      "diagnostic_result_viewed",
+      "diagnostic_qualification_submitted",
+      "diagnostic_qualification_skipped",
+      "booking_offered",
+      "booking_clicked",
+    ] as const;
+    for (const stage of stages) {
+      await captureFunnelEvent({
+        event: stage,
+        distinctId: "private-session-value",
+        // Deliberately supply forbidden properties; nothing personal can escape.
+        properties: { route: "/api/diagnostic/v3", email: "qa@example.test" } as any,
+      });
+    }
+    expect(calls.map((call) => call.body.event)).toEqual([...stages]);
+    expect(new Set(calls.map((call) => call.body.distinct_id)).size).toBe(1);
+    expect(calls[0].body.distinct_id).toMatch(/^anon_[0-9a-f]{64}$/);
+    for (const call of calls) {
+      expect(JSON.stringify(call.body)).not.toContain("private-session-value");
+      expect(JSON.stringify(call.body)).not.toContain("qa@example.test");
+      expect(call.body.properties.$process_person_profile).toBe(false);
+    }
+  });
+
   it("drops forbidden properties (email/name) via the allowlist", async () => {
     vi.stubEnv("POSTHOG_KEY", "phc_test");
     vi.stubEnv("POSTHOG_IDENTITY_SECRET", "identity-secret");

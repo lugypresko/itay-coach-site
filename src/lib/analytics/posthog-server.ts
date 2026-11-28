@@ -29,11 +29,20 @@ export const POSTHOG_CAPTURE_HOST = process.env.POSTHOG_HOST?.trim() || "https:/
 export const POSTHOG_CAPTURE_TIMEOUT_MS = 2000;
 
 export type FunnelEventName =
+  | "diagnostic_opened"
   | "diagnostic_started"
+  | "diagnostic_questions_completed"
+  | "diagnostic_first_read_ready"
+  | "diagnostic_first_read_viewed"
+  | "diagnostic_identity_submitted"
   | "diagnostic_completed"
+  | "diagnostic_result_viewed"
+  | "diagnostic_qualification_submitted"
+  | "diagnostic_qualification_skipped"
+  | "booking_offered"
+  | "booking_clicked"
   | "fit_call_submitted"
-  | "fit_call_failed"
-  | "booking_offered";
+  | "fit_call_failed";
 
 export type FunnelEventProperties = {
   language?: string;
