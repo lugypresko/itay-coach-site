@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { captureFunnelEvent } from "@/lib/analytics/posthog-server";
 import { getDiagnosticSessionRepository } from "@/lib/diagnostic-funnel/repository";
 import type { DiagnosticResult } from "@/lib/diagnostic-funnel/types";
 
@@ -31,6 +32,14 @@ export async function POST(request: Request) {
     let session = current;
     if (session.status === "started") session = await repo.update(session.id, { status: "in_progress" });
     session = await repo.update(session.id, { status: "completed", result: body.result as unknown as DiagnosticResult });
+    // One event per transition, not per repeated POST of the same result.
+    if (current.status !== "completed") {
+      await captureFunnelEvent({
+        event: "diagnostic_completed",
+        distinctId: session.id,
+        properties: { route: "/api/diagnostic/result" },
+      });
+    }
     return NextResponse.json({ session }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     return NextResponse.json({ error: error instanceof Error ? error.message : "Unable to save result." }, { status: 409 });
