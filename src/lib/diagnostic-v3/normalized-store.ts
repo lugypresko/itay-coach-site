@@ -15,9 +15,17 @@ const aliases: Record<string,string> = {
   multi_removed:'verification_checked',optional_text_changed:'verification_checked',qualification_shown:'diagnostic_view',
   role_selected:'verification_checked',org_size_selected:'verification_checked',scoring_result:'verification_checked',
   restored_result_shown:'full_result_view',booking_cta_shown:'diagnostic_view',return_link_opened:'diagnostic_view',
-  interaction_error:'verification_checked',benchmark_run:'verification_checked',
+  interaction_error:'verification_checked',
+  // UI-only telemetry must map to names allowed by diagnostic_v3_events_event_name_check.
+  // The original event and its detail remain in idempotency_key.
+  fast_ux:'verification_checked',trust_variant:'verification_checked',
+  booking_card_position:'diagnostic_view',
+  benchmark_run:'verification_checked',
   benchmark_score:'verification_checked',benchmark_run_completed:'verification_checked',
 };
+export function normalizedEventName(rawName: string): string {
+  return aliases[rawName] ?? rawName;
+}
 function metadata(s: Session) {
   return { step:s.step,stage:s.stage,identified_at:s.identified_at,return_hash:s.return_hash,
     return_expires_at:s.return_expires_at,mail:s.mail,origin:s.origin ?? 'live' };
@@ -39,7 +47,7 @@ export function normalizedStore(pool: InstanceType<typeof pg.Pool>): Store {
     for(const key of names) {
       const colon=key.indexOf(':'); const rev=Number(key.slice(0,colon));
       const rawName=key.slice(colon+1).split(':')[0];
-      const name=aliases[rawName] ?? rawName;
+      const name=normalizedEventName(rawName);
       const actor = /^(analysis_|summary_email_|sales_brief_saved|scoring_result|route_|benchmark_)/.test(rawName) ? 'server' : 'visitor';
       const outcome = rawName === 'interaction_error' || rawName === 'analysis_failed' || rawName === 'summary_email_failed'
         ? 'fail'
