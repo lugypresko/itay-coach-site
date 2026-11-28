@@ -25,6 +25,12 @@ type View = ReturnType<typeof publicSession>;
 type BookingOffer = NonNullable<View["booking_offer"]>;
 const endpoint = "/api/diagnostic/v3";
 
+function trackUmamiFunnel(eventName: "diagnostic_started" | "diagnostic_first_read_delivered") {
+  // No session IDs, contact details, answers, or query parameters leave the browser.
+  const tracker = (window as Window & { umami?: { track: (event: string) => void } }).umami;
+  try { tracker?.track(eventName); } catch { /* Analytics never interrupt the diagnostic. */ }
+}
+
 function showsPrice(value: string) {
   return /\$|£|€/.test(value);
 }
@@ -245,6 +251,7 @@ export function DiagnosticV3({
       const b = await r.json();
       if (!r.ok) throw new Error(b.error);
       accept(b.session);
+      if (action === "start") trackUmamiFunnel("diagnostic_started");
       return b.session;
     } catch (e) {
       if (!responseReceived && ["start", "answers", "partial", "identify", "qualification", "booking_click", "summary"].includes(action))
@@ -441,6 +448,7 @@ export function DiagnosticV3({
         const body = await response.json();
         if (!response.ok) throw new Error(body.error);
         accept(body.session);
+        trackUmamiFunnel("diagnostic_first_read_delivered");
       } catch (cause) {
         setError(cause instanceof Error ? cause.message : "Please retry.");
       } finally {
@@ -471,6 +479,7 @@ export function DiagnosticV3({
       const b = await r.json();
       if (!r.ok) throw new Error(b.error);
       accept(b.session);
+      trackUmamiFunnel("diagnostic_first_read_delivered");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Please retry.");
     } finally {
