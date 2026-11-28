@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Analytics } from "@vercel/analytics/react";
+import Script from "next/script";
 
 import { getSiteUrl } from "@/lib/site-url";
 import "../styles/tokens.css";
@@ -39,6 +40,8 @@ export const siteMetadata: Metadata = {
 };
 
 export function SiteDocument({ children, lang = "en" }: SiteLayoutProps) {
+  // Unset during normal operation; only an explicitly provisioned Umami website enables the pilot.
+  const umamiWebsiteId = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID?.trim();
   return (
     <html lang={lang}>
       <body>
@@ -72,6 +75,13 @@ export function SiteDocument({ children, lang = "en" }: SiteLayoutProps) {
           </footer>
         </div>
         <Analytics />
+        {umamiWebsiteId ? (
+          <Script
+            src="https://cloud.umami.is/script.js"
+            data-website-id={umamiWebsiteId}
+            strategy="afterInteractive"
+          />
+        ) : null}
       </body>
     </html>
   );
