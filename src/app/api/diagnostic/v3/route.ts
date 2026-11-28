@@ -1,5 +1,6 @@
 import { after, NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
+import { complete } from "@/lib/diagnostic-v3/contracts";
 import {
   getStore,
   newSession,
@@ -27,7 +28,18 @@ const COOKIE = "diagnostic_v3_session";
 
 /** Fire a V3 funnel event with an HMAC-derived anonymous ID (never the raw session id). HMAC is computed once inside captureFunnelEvent; this wrapper only validates prerequisites. */
 async function funnel(
-  event: "diagnostic_started" | "diagnostic_completed" | "booking_offered",
+  event:
+    | "diagnostic_opened"
+    | "diagnostic_started"
+    | "diagnostic_questions_completed"
+    | "diagnostic_first_read_ready"
+    | "diagnostic_first_read_viewed"
+    | "diagnostic_identity_submitted"
+    | "diagnostic_completed"
+    | "diagnostic_result_viewed"
+    | "diagnostic_qualification_submitted"
+    | "booking_offered"
+    | "booking_clicked",
   sessionId: string | null | undefined,
   extra: { persona?: string } = {},
 ) {
@@ -120,6 +132,7 @@ export async function GET(req: NextRequest) {
     const fresh = newSession();
     event(fresh, "view");
     await store.create(fresh, newAuth);
+    await funnel("diagnostic_opened", fresh.id);
     const response = json({ session: publicSession(fresh) });
     response.cookies.set(COOKIE, newAuth, options);
     return response;
@@ -197,7 +210,11 @@ export async function POST(req: NextRequest) {
             : [];
       if (input.fast_ux === true || input.fast_ux === false) names.push(`fast_ux:${input.fast_ux}`);
       if (input.trust_variant === "ziv_baruch") names.push("trust_variant:ziv_baruch");
+      const firstReadNew = s.stage === "partial" && !s.events.some((key) => key.endsWith(":partial_result_view"));
+      const fullReadNew = s.stage === "full" && !s.events.some((key) => key.endsWith(":full_result_view"));
       await store.recordViews?.(s, names);
+      if (firstReadNew) await funnel("diagnostic_first_read_viewed", s.id);
+      if (fullReadNew) await funnel("diagnostic_result_viewed", s.id, { persona: s.scoring.route });
       return json({ ok: true });
     }
     if (input.action === "telemetry") {
@@ -220,6 +237,7 @@ export async function POST(req: NextRequest) {
     // reached. This is decoupled from email delivery: a failed or simulated
     // mail never changes whether the assessment itself was completed.
     const wasComplete = s.stage === "full";
+    const hadCompleteAnswers = complete(s.answers);
     s = await act(store, s, input);
     if (shouldAutoSendSummary(input.action, s)) {
       s = await act(store, s, {
@@ -229,6 +247,18 @@ export async function POST(req: NextRequest) {
       s = await deliverSummary(store, s, req.nextUrl.origin, auth!);
     } else if (input.action === "summary")
       s = await deliverSummary(store, s, req.nextUrl.origin, auth!);
+    // Emit only after successfully persisted transitions. Never send answers,
+    // identity fields, or raw diagnostic session IDs to PostHog.
+    if (input.action === "answers" && !hadCompleteAnswers && complete(s.answers))
+      await funnel("diagnostic_questions_completed", s.id);
+    if (input.action === "partial" && s.stage === "partial")
+      await funnel("diagnostic_first_read_ready", s.id);
+    if (input.action === "identify" && s.identity)
+      await funnel("diagnostic_identity_submitted", s.id);
+    if (input.action === "qualification" && (s.qualification || s.qualification_skipped))
+      await funnel("diagnostic_qualification_submitted", s.id, { persona: s.scoring.route });
+    if (input.action === "booking_click")
+      await funnel("booking_clicked", s.id, { persona: s.scoring.route });
     // Fire exactly once, on the incomplete -> full transition. A retry of the
     // same request sees stage already "full" (wasComplete true) and does not
     // fire again.
