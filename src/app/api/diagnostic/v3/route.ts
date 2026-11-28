@@ -25,7 +25,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 const COOKIE = "diagnostic_v3_session";
 
-/** Fire a V3 funnel event with an HMAC-derived anonymous ID (never the raw session id). */
+/** Fire a V3 funnel event with an HMAC-derived anonymous ID (never the raw session id). HMAC is computed once inside captureFunnelEvent; this wrapper only validates prerequisites. */
 async function funnel(
   event: "diagnostic_started" | "diagnostic_completed" | "booking_offered",
   sessionId: string | null | undefined,
@@ -33,10 +33,9 @@ async function funnel(
 ) {
   const secret = process.env.POSTHOG_IDENTITY_SECRET?.trim();
   if (!secret) return; // fail closed: no identity secret, no event
-  const distinctId = await anonymousDistinctId(sessionId, secret);
   await captureFunnelEvent({
     event,
-    distinctId,
+    distinctId: sessionId,
     properties: { route: "/api/diagnostic/v3", ...extra },
   });
 }
@@ -217,8 +216,11 @@ export async function POST(req: NextRequest) {
       r.cookies.delete(COOKIE);
       return r;
     }
+    // The diagnostic is "completed" when the full read (stage "full") is first
+    // reached. This is decoupled from email delivery: a failed or simulated
+    // mail never changes whether the assessment itself was completed.
+    const wasComplete = s.stage === "full";
     s = await act(store, s, input);
-    const mailWasQueued = s.mail === "queued";
     if (shouldAutoSendSummary(input.action, s)) {
       s = await act(store, s, {
         action: "summary",
@@ -227,7 +229,10 @@ export async function POST(req: NextRequest) {
       s = await deliverSummary(store, s, req.nextUrl.origin, auth!);
     } else if (input.action === "summary")
       s = await deliverSummary(store, s, req.nextUrl.origin, auth!);
-    if (mailWasQueued && (s.mail === "sent" || s.mail === "simulated")) {
+    // Fire exactly once, on the incomplete -> full transition. A retry of the
+    // same request sees stage already "full" (wasComplete true) and does not
+    // fire again.
+    if (!wasComplete && s.stage === "full") {
       await funnel("diagnostic_completed", s.id);
     }
     scheduleWatchdog(s.id);
