@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Analytics } from "@vercel/analytics/react";
+import { PostHogBrowser } from "@/components/posthog-browser";
 
 import { getSiteUrl } from "@/lib/site-url";
 import "../styles/tokens.css";
@@ -72,6 +73,7 @@ export function SiteDocument({ children, lang = "en" }: SiteLayoutProps) {
           </footer>
         </div>
         <Analytics />
+        <PostHogBrowser />
       </body>
     </html>
   );
