@@ -38,6 +38,7 @@ async function funnel(
     | "diagnostic_completed"
     | "diagnostic_result_viewed"
     | "diagnostic_qualification_submitted"
+    | "diagnostic_qualification_skipped"
     | "booking_offered"
     | "booking_clicked",
   sessionId: string | null | undefined,
@@ -259,7 +260,7 @@ export async function POST(req: NextRequest) {
     if (input.action === "identify" && !hadIdentity && s.identity)
       await funnel("diagnostic_identity_submitted", s.id);
     if (input.action === "qualification" && (s.qualification || s.qualification_skipped))
-      await funnel("diagnostic_qualification_submitted", s.id, { persona: s.scoring.route });
+      await funnel(s.qualification_skipped ? "diagnostic_qualification_skipped" : "diagnostic_qualification_submitted", s.id, { persona: s.scoring.route });
     if (input.action === "booking_click")
       await funnel("booking_clicked", s.id, { persona: s.scoring.route });
     // Fire exactly once, on the incomplete -> full transition. A retry of the
