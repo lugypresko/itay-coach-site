@@ -10,9 +10,9 @@ afterEach(() => {
 });
 
 function captureFetch() {
-  const calls: Array<{ url: string; body: any }> = [];
-  vi.stubGlobal("fetch", vi.fn(async (url: string, init: any) => {
-    calls.push({ url, body: JSON.parse(init.body) });
+  const calls: Array<{ url: string; body: { event: string; distinct_id: string; properties: Record<string, unknown> } }> = [];
+  vi.stubGlobal("fetch", vi.fn(async (url: string, init: { body: string }) => {
+    calls.push({ url, body: JSON.parse(init.body) as { event: string; distinct_id: string; properties: Record<string, unknown> } });
     return { ok: true, status: 200 } as Response;
   }));
   return calls;
@@ -87,7 +87,7 @@ describe("posthog-server privacy and fail-closed", () => {
         event: stage,
         distinctId: "private-session-value",
         // Deliberately supply forbidden properties; nothing personal can escape.
-        properties: { route: "/api/diagnostic/v3", email: "qa@example.test" } as any,
+        properties: { route: "/api/diagnostic/v3", email: "qa@example.test" } as never,
       });
     }
     expect(calls.map((call) => call.body.event)).toEqual([...stages]);
