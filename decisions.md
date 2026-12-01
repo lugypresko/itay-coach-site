@@ -365,3 +365,12 @@ This file is the project’s single append-only decision record. New decisions a
 - Decision: Fast UX defaults on through `DIAGNOSTIC_V3_FAST_UX` (`false` restores the slower path) and is no longer derived from `VERCEL_ENV=preview`. Preview-only QA banners stay gated on `VERCEL_ENV=preview`. The Ziv Baruch quote is one shared constant on the homepage and under the diagnostic hero. Conversation routes show a 75-minute online booking card with three deliverables and no price. The summary email sends once after identify. The free fit call is not added to this card.
 - Context: Owner direction on `2026-11-04`; `docs/contracts/diagnostic-v3-operations.md`; `docs/contracts/diagnostic-v3.md`; `docs/evidence/campaign-claim-ledger.md` C014 and C015; `src/lib/diagnostic-v3/fast-ux.ts`; `src/lib/diagnostic-v3/booking.ts`; `src/lib/social-proof.ts`.
 - Rollback: Set `DIAGNOSTIC_V3_FAST_UX=false` for the slower path. Set `DIAGNOSTIC_V3_BOOKING_DURATION_MIN` empty or `off` to hide the card. No database migration.
+
+## DEC-20261201-01 — Diagnostic visit measurement
+
+- Date: `2026-12-01`
+- Status: `implementation`
+- Scope: First-touch campaign attribution and internal-traffic marking on Diagnostic V3 PostHog events. No question copy, sitemap, or robots change.
+- Decision: The first page of a browser tab stores `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, and the referrer origin. Diagnostic API calls forward that payload. `diagnostic_started`, `diagnostic_completed`, `diagnostic_step`, `booking_offered`, and `booking_clicked` receive those properties after sanitizing away emails, paths, and queries. `?internal=1` sets a long-lived flag, and later events from that browser carry `internal: true` instead of being dropped. `diagnostic_step` fires once per answered question. `booking_clicked` fires once per diagnostic session.
+- Context: `src/lib/analytics/visit-attribution.ts`; `src/lib/analytics/posthog-server.ts`; `src/app/api/diagnostic/v3/route.ts`; `src/components/diagnostic/diagnostic-v3.tsx`; `AGENTS.md` measurement rules.
+- Consequences: PostHog can group started and completed events by campaign with internal traffic excluded. Indexability of `/diagnostic` stays in the separate indexability change.

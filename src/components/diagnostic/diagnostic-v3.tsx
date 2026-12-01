@@ -20,10 +20,15 @@ import {
   toggleMultiAnswer,
 } from "@/lib/diagnostic-v3/ui-state";
 import type { publicSession } from "@/lib/diagnostic-v3/service";
+import { captureVisitInBrowser } from "@/lib/analytics/visit-attribution";
 import "./diagnostic-v3.css";
 type View = ReturnType<typeof publicSession>;
 type BookingOffer = NonNullable<View["booking_offer"]>;
 const endpoint = "/api/diagnostic/v3";
+
+function diagnosticBody(body: Record<string, unknown>) {
+  return JSON.stringify({ ...body, attribution: captureVisitInBrowser() });
+}
 
 function showsPrice(value: string) {
   return /\$|£|€/.test(value);
@@ -190,6 +195,7 @@ export function DiagnosticV3({
   }
   useEffect(() => {
     let active = true;
+    captureVisitInBrowser();
     fetch(endpoint, { cache: "no-store" })
       .then(async (r) => {
         const b = await r.json();
@@ -234,7 +240,7 @@ export function DiagnosticV3({
       const r = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+        body: diagnosticBody({
           action,
           event_id: crypto.randomUUID(),
           expected_version: session?.record_version,
@@ -266,7 +272,7 @@ export function DiagnosticV3({
       await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: diagnosticBody(payload),
       });
     }).catch(() => {});
     return telemetryQueue.current;
@@ -289,7 +295,7 @@ export function DiagnosticV3({
         const response = await fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
+          body: diagnosticBody({
             action: "answers",
             event_id: crypto.randomUUID(),
             expected_version: base.record_version,
@@ -383,7 +389,7 @@ export function DiagnosticV3({
     reportedView.current = key;
     // Acknowledge a committed rendered screen; provider completion is not a view.
     void fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+      body: diagnosticBody({
       action: "view",
       stage: session.stage,
       answer_revision: session.answer_revision,
@@ -436,7 +442,7 @@ export function DiagnosticV3({
         const response = await fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "partial", expected_version: saved.record_version }),
+          body: diagnosticBody({ action: "partial", expected_version: saved.record_version }),
         });
         const body = await response.json();
         if (!response.ok) throw new Error(body.error);
@@ -463,7 +469,7 @@ export function DiagnosticV3({
       const r = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+        body: diagnosticBody({
           action: "partial",
           expected_version: saved.record_version,
         }),
