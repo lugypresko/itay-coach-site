@@ -4856,14 +4856,15 @@ Agent permissions affected: None.
 Verification: Focused Diagnostic V3 and homepage tests passed, including the fast-UX flag on and off, duration-only booking copy, Cal prefill, and one summary after identify. `tsc --noEmit` passed. Local browser flow on a 390px viewport confirmed the server-rendered quote, auto-advance, the three-option cap, the analysis screen, two booking cards with no currency amount, and name/email/notes prefill. No Production env or schema change.
 ### Task 105 - Repair existing lint errors blocking PR #25
 
-State: `blocked`
+State: `completed`
 Lane: ci-maintenance
 Owner: Codex
 Branch: fix/pr25-lint-baseline
 
-Blocker: The follow-up PR #25 workflow now passes Lint but fails one route-contract test that still expects `/diagnostic` to remain noindex. That assertion predates the approved indexability fix.
-
-Unblock step: Update the route-contract expectation in Task 106, then confirm PR #25's full CI succeeds before marking Task 105 completed.
+Verification notes:
+- Fixed the three existing ESLint type errors; PR #27 merged as `fee69125d2c28dcccf2912ee1aed74c76b832700`.
+- Lint, typecheck, full tests, and build passed in CI. PR #25 then passed its full validation workflow after the route-contract assertion was updated.
+- PR #26 remained untouched.
 
 Goal: Remove the three pre-existing ESLint errors that make the PR #25 validation workflow fail before its tests and build can run.
 
@@ -4896,7 +4897,7 @@ Acceptance criteria:
 - PR #26's branch and open PR remain untouched.
 ### Task 106 - Align diagnostic route contract with approved indexability
 
-State: `in_progress`
+State: `completed`
 Lane: seo-indexability-tests
 Owner: Codex
 Branch: fix/diagnostic-indexability
@@ -4928,4 +4929,9 @@ Acceptance criteria:
 - The test asserts `/diagnostic` is indexable and follows links.
 - All PR #25 checks pass before the PR is merged.
 - No changes are made to PR #26.
+
+Verification notes:
+- Updated the route-contract expectation to `index: true, follow: true`.
+- PR #25 Typecheck, Lint, Test, and Build checks passed; merged as `7e9a8f1b520064ecb3651b376640164a26d237ad`.
+- Live production `/diagnostic` returns `robots: index, follow`, canonical `https://itayfoyerstein.com/diagnostic`, and `/sitemap.xml` includes `/diagnostic`.
 
