@@ -365,3 +365,14 @@ This file is the project’s single append-only decision record. New decisions a
 - Decision: Fast UX defaults on through `DIAGNOSTIC_V3_FAST_UX` (`false` restores the slower path) and is no longer derived from `VERCEL_ENV=preview`. Preview-only QA banners stay gated on `VERCEL_ENV=preview`. The Ziv Baruch quote is one shared constant on the homepage and under the diagnostic hero. Conversation routes show a 75-minute online booking card with three deliverables and no price. The summary email sends once after identify. The free fit call is not added to this card.
 - Context: Owner direction on `2026-11-04`; `docs/contracts/diagnostic-v3-operations.md`; `docs/contracts/diagnostic-v3.md`; `docs/evidence/campaign-claim-ledger.md` C014 and C015; `src/lib/diagnostic-v3/fast-ux.ts`; `src/lib/diagnostic-v3/booking.ts`; `src/lib/social-proof.ts`.
 - Rollback: Set `DIAGNOSTIC_V3_FAST_UX=false` for the slower path. Set `DIAGNOSTIC_V3_BOOKING_DURATION_MIN` empty or `off` to hide the card. No database migration.
+
+
+## DEC-20261201-02 — EXP-002 business operating authority and measurement
+
+- Date: `2026-12-01`
+- Status: `approved`
+- Scope: Business prioritization, diagnostic measurement, analytics access, and bounded autonomous work for EXP-002.
+- Decision: The primary objective is to increase relevant diagnostic starts and completions. Weekly PostHog counts use distinct HMAC diagnostic-session IDs per event, exclude `internal=true` and separately named smoke events, and distinguish question completion from the later Full Read completion. Authorized read-only analytics and bounded, reversible business decisions are allowed.
+- Context: User's approved EXP-002 operating instructions; `PLANS.md` Task 107; PR #26; `src/app/api/diagnostic/v3/route.ts`; `src/lib/analytics/posthog-server.ts`; `src/lib/analytics/visit-attribution.ts`.
+- Consequences: SEO/AEO supports diagnostic acquisition instead of outranking the funnel objective. Preserve privacy and security controls, verification, human approval before merge, production deployment, publication, or external outreach, and the approved spending/infrastructure limits. The first weekly review is due 2026-12-06. Historical events without internal markers and currently classified as Automation are not a trustworthy human baseline.
+

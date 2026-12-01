@@ -4935,3 +4935,50 @@ Verification notes:
 - PR #25 Typecheck, Lint, Test, and Build checks passed; merged as `7e9a8f1b520064ecb3651b376640164a26d237ad`.
 - Live production `/diagnostic` returns `robots: index, follow`, canonical `https://itayfoyerstein.com/diagnostic`, and `/sitemap.xml` includes `/diagnostic`.
 
+
+### Task 107 - EXP-002 business operating alignment and measurement review
+
+State: `review`
+Lane: exp-002-business-operations
+Owner: Codex
+Branch: codex/exp-002-operator-reconcile-20261201
+
+Goal:
+Align repository operating rules with the approved business objective, validate the diagnostic measurement contract and prepare the existing measurement PR for human approval.
+
+Scope:
+- Update `AGENTS.md` to put EXP-002 first, permit authorized autonomous business decisions and read-only analytics, and retain all existing security, privacy, publication, and verification gates.
+- Review PR #26's start/completion event semantics and confirm the PostHog project and event data.
+- Define weekly unique diagnostic-session counts with internal traffic excluded, and state limitations in historical data.
+- Identify and prepare one evidence-led growth experiment that respects approval boundaries.
+- Append the material operating decision to `decisions.md` and verification notes here.
+
+Out of scope:
+- No PR merge or production deployment.
+- No public publishing, paid spend, or external outreach without the required approval.
+- No new infrastructure, scheduler, or analytics platform.
+- No source-code changes to PR #26; its measurement description may be corrected during review preparation.
+
+Validation:
+- Review source, available CI status, PostHog event schema, and query results; descriptive PR #26 documentation may be updated without changing its code.
+- Verify the measurement definition counts distinct diagnostic-session identifiers once per event per week and excludes `internal=true` and named smoke events.
+- Confirm security/privacy/publication gates remain explicit after the `AGENTS.md` edit.
+
+Acceptance criteria:
+- EXP-002 is the primary objective and authorized read-only analytics and bounded business decisions are allowed.
+- Existing governed claims, privacy, security, publication approvals, CI verification, and resource limits remain in force.
+- `diagnostic_started` and `diagnostic_completed` have explicit business definitions.
+- A repeatable weekly PostHog query/measurement procedure and historical-data caveats are documented.
+- PR #26 is ready for human approval with no unresolved critical review issue, or its blockers are reported.
+- One growth experiment is selected with hypothesis, evidence, intervention, metric, window, success, and stop criteria; any action requiring human execution is clearly identified.
+
+Verification notes:
+- Rewrote the mission and autonomy rules in `AGENTS.md` for EXP-002. Authorized read-only analytics and bounded decisions are allowed; privacy/security, verification, publication, merge/deploy, outreach, spending, and infrastructure gates remain explicit.
+- Reviewed PR #26 source and tests. `diagnostic_started` follows successful persistence into `answering`; `diagnostic_questions_completed` means all nine answers; `diagnostic_completed` means first transition to `full` after identity submission and successful Full Read generation, before qualification and independent of email delivery.
+- Confirmed PostHog project 372895, UTC timezone. Existing diagnostic funnel insights are present; no PostHog experiments were listed. No duplicate analytics asset was created.
+- Existing saved insight window (2026-11-28 23:09–2026-12-01 23:59 UTC) reported 16 opens, 1 start, and no later funnel events. A raw query confirmed 16 distinct open-session IDs and 1 distinct start-session ID. Every server-captured event in this window was labeled `$virt_traffic_type=Automation`; because capture is server-side and `internal` is absent pre-PR, this is ambiguous and not a validated human baseline. Our own `?internal=1` production checks happened before PR #26 shipped, so some unmarked opens may be ours; the exact contribution is unknown. Historical 30-day counts of 5 starts and 1 completion are also unmarked and not a validated baseline.
+- Reconciled 2026-11-28–30 directly: 3 `$pageview` events were classified `Regular`; 5 `diagnostic_started` and 1 `diagnostic_completed` event were classified `Automation`. Separate `smoke_*` events were also present. This confirms the counts come from different traffic/capture contexts, but does not prove which standard funnel events were tests versus visitors.
+- Updated PR #26's description with precise event definitions, Monday-start UTC weekly distinct-session SQL, internal/smoke exclusions, and the best-effort delivery caveat. PR remains open, non-draft, mergeable; its head code was not changed. Vercel status is success; user reports CI passed.
+- Prepared E1 warm LinkedIn outreach in `EXPERIMENTS.md`, with hypothesis, existing evidence, tracked intervention, seven-day window, expected impact, and stop criteria. No messages were sent; the experiment is not launched pending production measurement and explicit outreach approval.
+- Created `BUSINESS_KNOWLEDGE.md` and `LEARNINGS.md`. Search Console was not refreshed because the connected Windsor integration requires reauthentication. The OpenBot routine `de248577` could not be checked through available integrations; the ChatGPT automation inventory had no matching EXP-002 review. No competing scheduler was created.
+- Documentation-only branch; no tests were run.
