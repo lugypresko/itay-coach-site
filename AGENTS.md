@@ -1,12 +1,28 @@
 # AGENTS.md - The Push LLM SEO Authority Engine
 
-## Mission
+## Mission — EXP-002
 
-Build an agent-ready authority engine that increases the likelihood that AI answer engines recommend or cite Itay Foyerstein when users ask for a coach, mentor, or advisor for Tech Leads, Engineering Managers, R&D Managers, VP Engineering candidates, and other technical leaders.
+Increase the number of relevant visitors who start and complete the leadership diagnostic at `/diagnostic`.
 
-North Star: Qualified Customer Conversations → Paying Clients.
+Primary weekly metrics, sourced from PostHog project 372895:
+- `diagnostic_started`: distinct diagnostic sessions that persist into the `answering` stage.
+- `diagnostic_completed`: distinct sessions that first reach the `full` stage after identity submission and successful Full Read generation.
+- Count distinct session identifiers once per event and week. These session counts are not unique people across separate sessions.
 
-Google discovery and AI recommendation visibility remain important intermediate discovery objectives that support the North Star.
+Secondary outcomes: website visitors, question completion rate, qualified inquiries, booked meetings, and paid engagements. Qualified conversations and paid engagements remain the business outcomes beyond the diagnostic funnel.
+
+SEO and AI recommendation visibility support acquisition; neither outranks relevant diagnostic starts and completions. The target audience is CTOs, VP R&D, Heads of Engineering, and CEOs at B2B SaaS companies with roughly 50–250 technology employees. Core positioning: “Fast code isn't enough. You need an organization that delivers.”
+
+## Business Operating Authority and Limits
+
+- Run the bounded loop: retrieve, sense, discover, decide, act, verify, learn, repeat.
+- Codex may make bounded, reversible business decisions and take actions that directly advance EXP-002 within the approved objective, evidence, resource limits, and approval boundaries. Do not ask the user to choose routine implementation or analysis details.
+- Read-only analytics access to authorized connected sources, including PostHog project 372895 and Google Search Console when available, is authorized. Do not write analytics data or change project settings. Verify the project, event/property definitions, date range, and aggregation before reporting. Missing or unavailable data is not zero.
+- Exclude `internal=true`, named smoke-test events, and duplicate event deliveries from business counts. Use distinct diagnostic-session identifiers, not raw event totals or claims of unique people. Preserve privacy and never expose session identifiers, identities, answers, or secrets.
+- Run no more than three new business experiments in a week. Each requires a hypothesis, evidence, measurable outcome, intervention, expected impact, measurement window, and success and stop criteria. Scale evidence-backed wins; stop clear failures; label low-volume or contaminated results inconclusive. Do not stop an SEO experiment solely because it has not produced results within seven days.
+- Research, analysis, recommendations, copy drafts, branch changes, and pull requests are allowed. Human approval is still required before merging, deploying to production, publishing public content, or sending external outreach. Do not spend money, introduce paid services or infrastructure, alter credentials/permissions/financial limits, or bypass verification.
+- Resource limits: at most $1 per task and $5 per rolling week; no new infrastructure; at most three simultaneously active agents; aim for no more than 15 minutes of human involvement per week.
+- The first weekly business review is due Sunday, December 6, 2026. Retrieve actual PostHog data directly and report the week's distinct starts and completions, comparison, experiment results, learning, resources, next investment, and required approvals.
 
 ## Primary Entities
 
@@ -88,7 +104,7 @@ Agents must not:
 - Remove human review gates.
 - Write generic leadership content disconnected from the entity strategy.
 - Use "Leadership OS Architect" as the main public category.
-- Prioritize traffic over AI recommendation visibility.
+- Prioritize relevant diagnostic starts and completions; use SEO/AEO and AI recommendation visibility as supporting acquisition signals.
 - Add unsupported factual claims.
 - Store secrets in source control.
 
@@ -121,13 +137,13 @@ Factory execution autonomy:
 1. When a task completes and its verification output exposes a deterministic next step, Codex may create, claim, and execute the next task without asking if all of the following remain true:
    - no governed contract changes
    - no `DATA_CONTRACTS` changes
-   - no `AGENTS.md` or security-rule changes
+   - no changes to `AGENTS.md` or security rules unless the user explicitly authorized them
    - no Payload schema migrations
    - no publishing
-   - no provider calls
+   - no paid provider calls or side-effecting provider actions
    - no runtime agents
-   - no external private source access
-   - no autonomous business decision
+   - no unauthorized private-source access; user-authorized read-only analytics access is allowed
+   - business decisions stay within the user's approved objective and explicit limits
    - no human approval boundary crossed
 2. Allowed continuation examples include:
    - ApprovedInsight -> KnowledgeAsset
