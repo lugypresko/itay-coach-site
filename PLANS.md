@@ -4797,10 +4797,14 @@ Validation: Unit tests for deterministic event keys and privacy-safe events, Dia
 
 ### Task 102 - Temporary Preview Diagnostic V3 model bake-off runner
 
-State: `in_progress`
+State: `blocked`
 Owner: Codex
 Lane: diagnostic-v3
 Branch: feature/diagnostic-v3
+
+Blocker: On 2026-12-01, the user authorized prioritizing the independent PR #25 CI lint repair. This task's branch head was last updated 2026-11-04, so its active implementation status needs owner confirmation before it resumes.
+
+Unblock step: The Task 102 owner should confirm resumption, update the branch, and reclaim the PLANS.md lock before continuing the bake-off.
 
 Goal: Execute and persist the controlled 24-run Diagnostic V3 Full Read model bake-off in Neon Preview.
 
@@ -4850,3 +4854,40 @@ Data contracts affected: None. New env vars are documented only.
 Agent permissions affected: None.
 
 Verification: Focused Diagnostic V3 and homepage tests passed, including the fast-UX flag on and off, duration-only booking copy, Cal prefill, and one summary after identify. `tsc --noEmit` passed. Local browser flow on a 390px viewport confirmed the server-rendered quote, auto-advance, the three-option cap, the analysis screen, two booking cards with no currency amount, and name/email/notes prefill. No Production env or schema change.
+### Task 105 - Repair existing lint errors blocking PR #25
+
+State: `in_progress`
+Lane: ci-maintenance
+Owner: Codex
+Branch: fix/pr25-lint-baseline
+
+Goal: Remove the three pre-existing ESLint errors that make the PR #25 validation workflow fail before its tests and build can run.
+
+Scope:
+- Replace the three `any` annotations in `tests/unit/analytics/posthog-server.test.ts` with precise types.
+- Keep any overlapping edits byte-for-byte aligned with equivalent changes already present in PR #26 so that PR #26 itself remains unchanged and mergeable.
+- Validate by running lint, the focused analytics test, typecheck, full test suite, and build; confirm CI on the repair PR.
+
+Out of scope:
+- No edits to PR #26 branch or metadata.
+- No changes to analytics runtime behavior, CI lint policy, workflow config, sitemap, robots, or production.
+- No broad lint cleanup.
+
+Files expected to change:
+- `tests/unit/analytics/posthog-server.test.ts`
+- `PLANS.md`
+
+Data contracts affected: None.
+Agent permissions affected: None.
+
+Validation steps:
+- `npm run lint` passes.
+- `npm test -- tests/unit/analytics/posthog-server.test.ts` passes.
+- `npm run typecheck`, `npm test`, and `npm run build` pass in the repair PR workflow.
+- PR #26 branch remains unchanged; its changes can still be merged cleanly after the lint repair.
+
+Acceptance criteria:
+- CI `validate` passes without weakening lint rules.
+- PR #25's CI reruns against the updated base and passes before PR #25 is merged.
+- PR #26's branch and open PR remain untouched.
+
