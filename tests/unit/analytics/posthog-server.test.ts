@@ -79,6 +79,7 @@ describe("posthog-server privacy and fail-closed", () => {
       "diagnostic_result_viewed",
       "diagnostic_qualification_submitted",
       "diagnostic_qualification_skipped",
+      "diagnostic_step",
       "booking_offered",
       "booking_clicked",
     ] as const;
@@ -114,5 +115,62 @@ describe("posthog-server privacy and fail-closed", () => {
     expect(sent.properties.email).toBeUndefined();
     expect(sent.properties.name).toBeUndefined();
     expect(sent.properties.route).toBe("/api/fit-call/lead");
+  });
+
+  it("keeps campaign tokens, referrer origin, step, and the internal flag, and drops PII", async () => {
+    vi.stubEnv("POSTHOG_KEY", "phc_test");
+    vi.stubEnv("POSTHOG_IDENTITY_SECRET", "identity-secret");
+    const calls = captureFetch();
+    await captureFunnelEvent({
+      event: "diagnostic_started",
+      distinctId: "raw-session-id",
+      properties: {
+        route: "/api/diagnostic/v3",
+        utm_source: "linkedin",
+        utm_medium: "dm",
+        utm_campaign: "e1_dm",
+        utm_content: "note-1",
+        referrer: "https://www.linkedin.com/in/someone?trk=secret",
+        internal: true,
+        step_index: 0,
+        question_id: "situation",
+        email: "qa@example.com",
+      } as never,
+    });
+    const sent = calls[0].body.properties;
+    expect(sent).toMatchObject({
+      route: "/api/diagnostic/v3",
+      utm_source: "linkedin",
+      utm_medium: "dm",
+      utm_campaign: "e1_dm",
+      utm_content: "note-1",
+      referrer: "https://www.linkedin.com",
+      internal: true,
+      step_index: 0,
+      question_id: "situation",
+    });
+    expect(JSON.stringify(calls[0].body)).not.toContain("qa@example.com");
+    expect(JSON.stringify(calls[0].body)).not.toContain("trk");
+    expect(JSON.stringify(calls[0].body)).not.toContain("/in/");
+
+    await captureFunnelEvent({
+      event: "diagnostic_step",
+      distinctId: "raw-session-id",
+      properties: {
+        utm_source: "a@b.com",
+        utm_medium: "has space",
+        referrer: "javascript:alert(1)",
+        internal: false,
+        step_index: 9,
+        question_id: "Situation",
+      },
+    });
+    const dropped = calls[1].body.properties;
+    expect(dropped.utm_source).toBeUndefined();
+    expect(dropped.utm_medium).toBeUndefined();
+    expect(dropped.referrer).toBeUndefined();
+    expect(dropped.internal).toBeUndefined();
+    expect(dropped.step_index).toBeUndefined();
+    expect(dropped.question_id).toBeUndefined();
   });
 });

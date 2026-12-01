@@ -20,8 +20,14 @@ import { bookingOffer } from "@/lib/diagnostic-v3/booking";
 import { runTransitionCheck } from "@/lib/diagnostic-v3/watchdog";
 import {
   captureFunnelEvent,
-  anonymousDistinctId,
+  type FunnelEventProperties,
 } from "@/lib/analytics/posthog-server";
+import { questions } from "@/lib/diagnostic-v3/questions";
+import {
+  isInternalCookie,
+  sanitizeAttribution,
+  sessionEventRecorded,
+} from "@/lib/analytics/visit-attribution";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 const COOKIE = "diagnostic_v3_session";
@@ -39,10 +45,11 @@ async function funnel(
     | "diagnostic_result_viewed"
     | "diagnostic_qualification_submitted"
     | "diagnostic_qualification_skipped"
+    | "diagnostic_step"
     | "booking_offered"
     | "booking_clicked",
   sessionId: string | null | undefined,
-  extra: { persona?: string } = {},
+  extra: FunnelEventProperties = {},
 ) {
   const secret = process.env.POSTHOG_IDENTITY_SECRET?.trim();
   if (!secret) return; // fail closed: no identity secret, no event
@@ -51,6 +58,16 @@ async function funnel(
     distinctId: sessionId,
     properties: { route: "/api/diagnostic/v3", ...extra },
   });
+}
+function visitProperties(
+  req: NextRequest,
+  input?: Record<string, unknown>,
+  includeAttribution = false,
+): FunnelEventProperties {
+  const properties: FunnelEventProperties = {};
+  if (isInternalCookie(req.headers.get("cookie"))) properties.internal = true;
+  if (includeAttribution && input) Object.assign(properties, sanitizeAttribution(input.attribution));
+  return properties;
 }
 const options = {
   httpOnly: true,
@@ -133,7 +150,7 @@ export async function GET(req: NextRequest) {
     const fresh = newSession();
     event(fresh, "view");
     await store.create(fresh, newAuth);
-    await funnel("diagnostic_opened", fresh.id);
+    await funnel("diagnostic_opened", fresh.id, visitProperties(req));
     const response = json({ session: publicSession(fresh) });
     response.cookies.set(COOKIE, newAuth, options);
     return response;
@@ -170,7 +187,7 @@ export async function POST(req: NextRequest) {
           s.stage = "answering";
           event(s, "start");
           await save(store, s, expected);
-          await funnel("diagnostic_started", s.id);
+          await funnel("diagnostic_started", s.id, visitProperties(req, input, true));
         }
         scheduleWatchdog(s.id);
         return json({ session: publicSession(s) });
@@ -181,8 +198,8 @@ export async function POST(req: NextRequest) {
       event(s, "view");
       event(s, "start");
       await store.create(s, newAuth);
-      await funnel("diagnostic_opened", s.id);
-      await funnel("diagnostic_started", s.id);
+      await funnel("diagnostic_opened", s.id, visitProperties(req));
+      await funnel("diagnostic_started", s.id, visitProperties(req, input, true));
       scheduleWatchdog(s.id);
       const r = json({ session: publicSession(s) });
       r.cookies.set(COOKIE, newAuth, options);
@@ -201,7 +218,7 @@ export async function POST(req: NextRequest) {
         ["conversation", "conversation_override"].includes(s.scoring.route),
       );
       if (bookingCard && !s.events.some((key) => key.endsWith(":booking_cta_shown"))) {
-        await funnel("booking_offered", s.id);
+        await funnel("booking_offered", s.id, visitProperties(req, input, true));
       }
       const names = s.stage === "full"
         ? ["full_result_view", ...(!s.qualification && !s.qualification_skipped ? ["qualification_shown"] : []), ...(bookingCard ? ["booking_cta_shown", "booking_card_position:top", "booking_card_position:bottom"] : []), ...(s.events.some((key) => key.includes(":return_link_opened")) ? ["restored_result_shown"] : [])]
@@ -215,8 +232,8 @@ export async function POST(req: NextRequest) {
       const firstReadNew = s.stage === "partial" && !s.events.some((key) => key.endsWith(":partial_result_view"));
       const fullReadNew = s.stage === "full" && !s.events.some((key) => key.endsWith(":full_result_view"));
       await store.recordViews?.(s, names);
-      if (firstReadNew) await funnel("diagnostic_first_read_viewed", s.id);
-      if (fullReadNew) await funnel("diagnostic_result_viewed", s.id, { persona: s.scoring.route });
+      if (firstReadNew) await funnel("diagnostic_first_read_viewed", s.id, visitProperties(req));
+      if (fullReadNew) await funnel("diagnostic_result_viewed", s.id, { persona: s.scoring.route, ...visitProperties(req) });
       return json({ ok: true });
     }
     if (input.action === "telemetry") {
@@ -242,6 +259,14 @@ export async function POST(req: NextRequest) {
     const hadCompleteAnswers = complete(s.answers);
     const hadPartialRead = s.partial?.answer_revision === s.answer_revision;
     const hadIdentity = Boolean(s.identity);
+    const completedStep = Number(input.completed_step);
+    const stepAlready =
+      input.action === "answers" &&
+      Number.isInteger(completedStep) &&
+      completedStep >= 1 &&
+      completedStep <= questions.length &&
+      sessionEventRecorded(s.events, `q${completedStep}_complete`);
+    const bookingAlready = input.action === "booking_click" && sessionEventRecorded(s.events, "book_call_click");
     s = await act(store, s, input);
     if (shouldAutoSendSummary(input.action, s)) {
       s = await act(store, s, {
@@ -254,20 +279,33 @@ export async function POST(req: NextRequest) {
     // Emit only after successfully persisted transitions. Never send answers,
     // identity fields, or raw diagnostic session IDs to PostHog.
     if (input.action === "answers" && !hadCompleteAnswers && complete(s.answers))
-      await funnel("diagnostic_questions_completed", s.id);
+      await funnel("diagnostic_questions_completed", s.id, visitProperties(req));
+    if (
+      input.action === "answers" &&
+      !stepAlready &&
+      Number.isInteger(completedStep) &&
+      completedStep >= 1 &&
+      completedStep <= questions.length
+    ) {
+      await funnel("diagnostic_step", s.id, {
+        ...visitProperties(req, input, true),
+        step_index: completedStep - 1,
+        question_id: questions[completedStep - 1].id,
+      });
+    }
     if (input.action === "partial" && !hadPartialRead && s.stage === "partial")
-      await funnel("diagnostic_first_read_ready", s.id);
+      await funnel("diagnostic_first_read_ready", s.id, visitProperties(req));
     if (input.action === "identify" && !hadIdentity && s.identity)
-      await funnel("diagnostic_identity_submitted", s.id);
+      await funnel("diagnostic_identity_submitted", s.id, visitProperties(req));
     if (input.action === "qualification" && (s.qualification || s.qualification_skipped))
-      await funnel(s.qualification_skipped ? "diagnostic_qualification_skipped" : "diagnostic_qualification_submitted", s.id, { persona: s.scoring.route });
-    if (input.action === "booking_click")
-      await funnel("booking_clicked", s.id, { persona: s.scoring.route });
+      await funnel(s.qualification_skipped ? "diagnostic_qualification_skipped" : "diagnostic_qualification_submitted", s.id, { persona: s.scoring.route, ...visitProperties(req) });
+    if (input.action === "booking_click" && !bookingAlready)
+      await funnel("booking_clicked", s.id, { persona: s.scoring.route, ...visitProperties(req, input, true) });
     // Fire exactly once, on the incomplete -> full transition. A retry of the
     // same request sees stage already "full" (wasComplete true) and does not
     // fire again.
     if (!wasComplete && s.stage === "full") {
-      await funnel("diagnostic_completed", s.id);
+      await funnel("diagnostic_completed", s.id, visitProperties(req, input, true));
     }
     scheduleWatchdog(s.id);
     const r = json({ session: publicSession(s) });
