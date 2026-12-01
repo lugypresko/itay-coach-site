@@ -14,6 +14,9 @@ Updated: 2026-12-01
 - PR #26 is open, non-draft, mergeable, and its Vercel status is successful. Its head is `983fab5f657f08576cee2cb162111292ec477db0`. The user reports CI passed. Its description now documents event semantics and distinct-session weekly counting.
 - The connected Windsor/Search Console route currently requires reauthentication, so Search Console was not refreshed on 2026-12-01. Previously reported (2026-11-23) baseline: 90 days, 358 impressions / 5 clicks / 1.4% CTR / average position 39.5; most recent 28 days then had 16 impressions and 0 clicks. Treat this as dated evidence, not current data.
 
+- Direct reconciliation of 2026-11-28 through 2026-11-30: `$pageview` had 3 events / 3 distinct IDs classified `Regular`; `diagnostic_started` had 5 / 5 and `diagnostic_completed` 1 / 1, both classified `Automation`. Separate `smoke_*` events and `integration_smoke_test` were also present. This explains why the two reported totals cannot be treated as the same visitor population; because internal markers are absent and server-side capture can influence classification, it does not prove the five starts were smoke tests or real visitors.
+- The OpenBot routine `de248577` could not be inspected through available integrations. A separate ChatGPT automation inventory contained no EXP-002 / PostHog weekly review. No competing scheduler was created.
+
 ## Measurement definitions
 
 - `diagnostic_started`: successful persistence into stage `answering`; opening the page alone is not a start.
