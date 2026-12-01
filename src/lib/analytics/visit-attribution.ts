@@ -97,7 +97,9 @@ export function isInternalCookie(cookieHeader: string | null | undefined): boole
   if (!cookieHeader) return false;
   return cookieHeader.split(";").some((part) => {
     const [name, ...rest] = part.trim().split("=");
-    return name === INTERNAL_TRAFFIC_COOKIE && decodeURIComponent(rest.join("=")) === "1";
+    // Compare the raw value. decodeURIComponent throws on a malformed escape
+    // such as "%", and this check must never fail a diagnostic request.
+    return name === INTERNAL_TRAFFIC_COOKIE && rest.join("=") === "1";
   });
 }
 

@@ -38,6 +38,18 @@ afterEach(() => {
 });
 
 describe("diagnostic measurement events", () => {
+  it("keeps the diagnostic available when the internal cookie is malformed", async () => {
+    vi.stubEnv("POSTHOG_KEY", "");
+    vi.stubEnv("POSTHOG_IDENTITY_SECRET", "");
+    const opened = await GET(new NextRequest(`${origin}/api/diagnostic/v3`, {
+      headers: { cookie: "push_internal=%" },
+    }));
+    expect(opened.status).toBe(200);
+    expect(opened.headers.get("set-cookie")).toContain("diagnostic_v3_session=");
+    const session = (await opened.json()).session;
+    expect(session.stage).toBe("entry");
+  });
+
   it("attaches attribution, marks internal traffic, and emits step and booking once", async () => {
     vi.stubEnv("POSTHOG_KEY", "phc_test");
     vi.stubEnv("POSTHOG_IDENTITY_SECRET", "identity-secret");

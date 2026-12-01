@@ -85,6 +85,8 @@ describe("visit attribution", () => {
     expect(returning.cookie).not.toContain("Secure");
     expect(isInternalCookie(returning.cookie)).toBe(true);
     expect(isInternalCookie("diagnostic_v3_session=abc")).toBe(false);
+    expect(isInternalCookie("push_internal=%")).toBe(false);
+    expect(isInternalCookie("push_internal=%; diagnostic_v3_session=abc")).toBe(false);
   });
 
   it("recognizes a completed question or booking click once", () => {
