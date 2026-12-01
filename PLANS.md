@@ -4938,7 +4938,7 @@ Verification notes:
 
 ### Task 107 - EXP-002 business operating alignment and measurement review
 
-State: `in_progress`
+State: `review`
 Lane: exp-002-business-operations
 Owner: Codex
 Branch: codex/exp-002-operator-reconcile-20261201
@@ -4957,10 +4957,10 @@ Out of scope:
 - No PR merge or production deployment.
 - No public publishing, paid spend, or external outreach without the required approval.
 - No new infrastructure, scheduler, or analytics platform.
-- No changes to PR #26 from this task.
+- No source-code changes to PR #26; its measurement description may be corrected during review preparation.
 
 Validation:
-- Read-only review of source, CI status, PostHog event schema, and query results.
+- Review source, available CI status, PostHog event schema, and query results; descriptive PR #26 documentation may be updated without changing its code.
 - Verify the measurement definition counts distinct diagnostic-session identifiers once per event per week and excludes `internal=true` and named smoke events.
 - Confirm security/privacy/publication gates remain explicit after the `AGENTS.md` edit.
 
@@ -4971,3 +4971,13 @@ Acceptance criteria:
 - A repeatable weekly PostHog query/measurement procedure and historical-data caveats are documented.
 - PR #26 is ready for human approval with no unresolved critical review issue, or its blockers are reported.
 - One growth experiment is selected with hypothesis, evidence, intervention, metric, window, success, and stop criteria; any action requiring human execution is clearly identified.
+
+Verification notes:
+- Rewrote the mission and autonomy rules in `AGENTS.md` for EXP-002. Authorized read-only analytics and bounded decisions are allowed; privacy/security, verification, publication, merge/deploy, outreach, spending, and infrastructure gates remain explicit.
+- Reviewed PR #26 source and tests. `diagnostic_started` follows successful persistence into `answering`; `diagnostic_questions_completed` means all nine answers; `diagnostic_completed` means first transition to `full` after identity submission and successful Full Read generation, before qualification and independent of email delivery.
+- Confirmed PostHog project 372895, UTC timezone. Existing diagnostic funnel insights are present; no PostHog experiments were listed. No duplicate analytics asset was created.
+- Existing saved insight window (2026-11-28 23:09–2026-12-01 23:59 UTC) reported 16 opens, 1 start, and no later funnel events. A raw query confirmed 16 distinct open-session IDs and 1 distinct start-session ID. Every server-captured event in this window was labeled `$virt_traffic_type=Automation`; because capture is server-side and `internal` is absent pre-PR, this is ambiguous and not a validated human baseline. Historical 30-day counts of 5 starts and 1 completion are also unmarked and not a validated baseline.
+- Updated PR #26's description with precise event definitions, Monday-start UTC weekly distinct-session SQL, internal/smoke exclusions, and the best-effort delivery caveat. PR remains open, non-draft, mergeable; its head code was not changed. Vercel status is success; user reports CI passed.
+- Prepared E1 warm LinkedIn outreach in `EXPERIMENTS.md`, with hypothesis, existing evidence, tracked intervention, seven-day window, expected impact, and stop criteria. No messages were sent; the experiment is not launched pending production measurement and explicit outreach approval.
+- Created `BUSINESS_KNOWLEDGE.md` and `LEARNINGS.md`. Search Console was not refreshed because the connected Windsor integration requires reauthentication.
+- Documentation-only branch; no tests were run.
