@@ -4935,3 +4935,39 @@ Verification notes:
 - PR #25 Typecheck, Lint, Test, and Build checks passed; merged as `7e9a8f1b520064ecb3651b376640164a26d237ad`.
 - Live production `/diagnostic` returns `robots: index, follow`, canonical `https://itayfoyerstein.com/diagnostic`, and `/sitemap.xml` includes `/diagnostic`.
 
+
+### Task 107 - EXP-002 business operating alignment and measurement review
+
+State: `in_progress`
+Lane: exp-002-business-operations
+Owner: Codex
+Branch: codex/exp-002-operator-reconcile-20261201
+
+Goal:
+Align repository operating rules with the approved business objective, validate the diagnostic measurement contract and prepare the existing measurement PR for human approval.
+
+Scope:
+- Update `AGENTS.md` to put EXP-002 first, permit authorized autonomous business decisions and read-only analytics, and retain all existing security, privacy, publication, and verification gates.
+- Review PR #26's start/completion event semantics and confirm the PostHog project and event data.
+- Define weekly unique diagnostic-session counts with internal traffic excluded, and state limitations in historical data.
+- Identify and prepare one evidence-led growth experiment that respects approval boundaries.
+- Append the material operating decision to `decisions.md` and verification notes here.
+
+Out of scope:
+- No PR merge or production deployment.
+- No public publishing, paid spend, or external outreach without the required approval.
+- No new infrastructure, scheduler, or analytics platform.
+- No changes to PR #26 from this task.
+
+Validation:
+- Read-only review of source, CI status, PostHog event schema, and query results.
+- Verify the measurement definition counts distinct diagnostic-session identifiers once per event per week and excludes `internal=true` and named smoke events.
+- Confirm security/privacy/publication gates remain explicit after the `AGENTS.md` edit.
+
+Acceptance criteria:
+- EXP-002 is the primary objective and authorized read-only analytics and bounded business decisions are allowed.
+- Existing governed claims, privacy, security, publication approvals, CI verification, and resource limits remain in force.
+- `diagnostic_started` and `diagnostic_completed` have explicit business definitions.
+- A repeatable weekly PostHog query/measurement procedure and historical-data caveats are documented.
+- PR #26 is ready for human approval with no unresolved critical review issue, or its blockers are reported.
+- One growth experiment is selected with hypothesis, evidence, intervention, metric, window, success, and stop criteria; any action requiring human execution is clearly identified.
