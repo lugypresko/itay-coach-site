@@ -23,7 +23,7 @@ describe("/diagnostic route contract", () => {
       title: "Leadership Diagnostic",
       description: expect.any(String),
       alternates: { canonical: "/diagnostic" },
-      robots: { index: false, follow: false },
+      robots: { index: true, follow: true },
     });
   });
 

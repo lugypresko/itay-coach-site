@@ -72,6 +72,7 @@ function contentLastModified(record: { updatedAt?: string | Date | null; lastRev
 // routes remain available to the authority engine, but are not advertised to
 // crawlers until they have their own publication decision.
 export const indexableFixedPathnames = new Set([
+  "/diagnostic",
   "/",
   "/about",
   "/the-push-methodology",
@@ -86,6 +87,7 @@ export const indexableFixedPathnames = new Set([
 const llmsFixedPathnames = indexableFixedPathnames;
 
 export const fixedPublicationSurfaceRoutes: FixedPublicationSurfaceRoute[] = [
+  "/diagnostic",
   "/",
   "/about",
   "/the-push-methodology",

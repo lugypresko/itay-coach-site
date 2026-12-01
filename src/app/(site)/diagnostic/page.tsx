@@ -14,9 +14,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/diagnostic" },
-  // The funnel is still an implementation surface; publish it only after the
-  // anonymous result and fit-context flow pass Preview acceptance.
-  robots: { index: false, follow: false },
+  robots: { index: true, follow: true },
 };
 
 export const dynamic = "force-dynamic";

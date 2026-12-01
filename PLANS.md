@@ -4856,10 +4856,14 @@ Agent permissions affected: None.
 Verification: Focused Diagnostic V3 and homepage tests passed, including the fast-UX flag on and off, duration-only booking copy, Cal prefill, and one summary after identify. `tsc --noEmit` passed. Local browser flow on a 390px viewport confirmed the server-rendered quote, auto-advance, the three-option cap, the analysis screen, two booking cards with no currency amount, and name/email/notes prefill. No Production env or schema change.
 ### Task 105 - Repair existing lint errors blocking PR #25
 
-State: `in_progress`
+State: `blocked`
 Lane: ci-maintenance
 Owner: Codex
 Branch: fix/pr25-lint-baseline
+
+Blocker: The follow-up PR #25 workflow now passes Lint but fails one route-contract test that still expects `/diagnostic` to remain noindex. That assertion predates the approved indexability fix.
+
+Unblock step: Update the route-contract expectation in Task 106, then confirm PR #25's full CI succeeds before marking Task 105 completed.
 
 Goal: Remove the three pre-existing ESLint errors that make the PR #25 validation workflow fail before its tests and build can run.
 
@@ -4890,4 +4894,38 @@ Acceptance criteria:
 - CI `validate` passes without weakening lint rules.
 - PR #25's CI reruns against the updated base and passes before PR #25 is merged.
 - PR #26's branch and open PR remain untouched.
+### Task 106 - Align diagnostic route contract with approved indexability
+
+State: `in_progress`
+Lane: seo-indexability-tests
+Owner: Codex
+Branch: fix/diagnostic-indexability
+
+Goal: Update the `/diagnostic` route contract test to reflect the approved change from noindex to index/follow.
+
+Scope:
+- Change only the route metadata expectation in `tests/unit/diagnostic-route-contract.test.ts` from `index: false, follow: false` to `index: true, follow: true`.
+- Run the focused contract test and verify the full PR #25 CI workflow.
+- Keep PR #26's branch and metadata untouched.
+
+Out of scope:
+- No production code changes beyond the already-reviewed PR #25 change.
+- No edits to analytics tests or analytics runtime, CI configuration, robots policy, or PR #26.
+
+Files expected to change:
+- `tests/unit/diagnostic-route-contract.test.ts`
+- `PLANS.md`
+
+Data contracts affected: None.
+Agent permissions affected: None.
+
+Validation steps:
+- `npm test -- tests/unit/diagnostic-route-contract.test.ts` passes.
+- PR #25 GitHub Actions validate passes Typecheck, Lint, Test, and Build.
+- Confirm PR #26 remains open with the same head SHA.
+
+Acceptance criteria:
+- The test asserts `/diagnostic` is indexable and follows links.
+- All PR #25 checks pass before the PR is merged.
+- No changes are made to PR #26.
 
