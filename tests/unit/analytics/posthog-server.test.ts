@@ -108,12 +108,24 @@ describe("posthog-server privacy and fail-closed", () => {
     await captureFunnelEvent({
       event: "fit_call_submitted",
       distinctId: "x",
-      // @ts-expect-error deliberately passing forbidden fields
-      properties: { route: "/api/fit-call/lead", email: "a@b.com", name: "Bob" },
+      properties: {
+        route: "/api/fit-call/lead",
+        email: "a@b.com",
+        name: "Bob",
+        answer: "free text",
+        sessionId: "raw-session",
+        path: "/private/path",
+        query: "?token=secret",
+        ip: "203.0.113.7",
+        userAgent: "QA Browser",
+        company: "Acme",
+        notes: "private note",
+      } as never,
     });
     const sent = calls[0].body;
-    expect(sent.properties.email).toBeUndefined();
-    expect(sent.properties.name).toBeUndefined();
+    for (const key of ["email", "name", "answer", "sessionId", "path", "query", "ip", "userAgent", "company", "notes"]) {
+      expect(sent.properties[key]).toBeUndefined();
+    }
     expect(sent.properties.route).toBe("/api/fit-call/lead");
   });
 
@@ -172,5 +184,58 @@ describe("posthog-server privacy and fail-closed", () => {
     expect(dropped.internal).toBeUndefined();
     expect(dropped.step_index).toBeUndefined();
     expect(dropped.question_id).toBeUndefined();
+
+    await captureFunnelEvent({
+      event: "diagnostic_step",
+      distinctId: "raw-session-id",
+      properties: {
+        utm_source: "a".repeat(64),
+        referrer: `https://example.test/${"a".repeat(479)}`,
+        step_index: 0,
+        question_id: "a".repeat(32),
+      } as never,
+    });
+    const keptBoundary = calls[2].body.properties;
+    expect(keptBoundary.utm_source).toBe("a".repeat(64));
+    expect(keptBoundary.referrer).toBe("https://example.test");
+    expect(keptBoundary.step_index).toBe(0);
+    expect(keptBoundary.question_id).toBe("a".repeat(32));
+
+    await captureFunnelEvent({
+      event: "diagnostic_step",
+      distinctId: "raw-session-id",
+      properties: {
+        utm_source: "a".repeat(65),
+        referrer: `https://example.test/${"a".repeat(480)}`,
+        step_index: -1,
+        question_id: "a".repeat(33),
+      } as never,
+    });
+    const droppedBoundary = calls[3].body.properties;
+    expect(droppedBoundary.utm_source).toBeUndefined();
+    expect(droppedBoundary.referrer).toBeUndefined();
+    expect(droppedBoundary.step_index).toBeUndefined();
+    expect(droppedBoundary.question_id).toBeUndefined();
+
+    await captureFunnelEvent({
+      event: "diagnostic_step",
+      distinctId: "raw-session-id",
+      properties: { step_index: 1.5 } as never,
+    });
+    expect(calls[4].body.properties.step_index).toBeUndefined();
+  });
+
+  it("swallows transport failures", async () => {
+    vi.stubEnv("POSTHOG_KEY", "phc_test");
+    vi.stubEnv("POSTHOG_IDENTITY_SECRET", "identity-secret");
+    const failing = vi.fn(async () => {
+      throw new Error("network down");
+    });
+    vi.stubGlobal("fetch", failing);
+    await expect(captureFunnelEvent({
+      event: "diagnostic_started",
+      distinctId: "raw-session-id",
+    })).resolves.toBeUndefined();
+    expect(failing).toHaveBeenCalledTimes(1);
   });
 });
