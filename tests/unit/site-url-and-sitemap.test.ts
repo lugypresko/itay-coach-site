@@ -11,6 +11,7 @@ import sitemap from "../../src/app/sitemap";
 import { metadata as aboutMetadata } from "../../src/app/(site)/about/page";
 import { metadata as faqMetadata } from "../../src/app/(site)/faq/page";
 import { metadata as methodologyMetadata } from "../../src/app/(site)/the-push-methodology/page";
+import { generateMetadata as buildSectionHubMetadata } from "../../src/app/(site)/[section]/page";
 import { GET as getLlmsTxt } from "../../src/app/llms.txt/route";
 import { publicAuthorityAssetRoutes, getPublicAuthorityAssetPathnames, getPublicAuthoritySitemapPathnames } from "../../src/lib/public-authority-routes";
 import { getProblemPagePathnames, getPublishedProblemPagePathnames } from "../../src/lib/problem-pages";
@@ -60,7 +61,14 @@ describe("robots and sitemap", () => {
     expect(sitemapEntries.every((entry) => entry.lastModified instanceof Date)).toBe(true);
     expect(new Set(sitemapEntries.map((entry) => String(entry.lastModified))).size).toBeGreaterThan(1);
 
-    expect(sitemapPathnames).toEqual(expect.arrayContaining(getPublicAuthoritySitemapPathnames()));
+    // /entities/itay-foyerstein has no renderable page, so the sitemap must not
+    // advertise it even though the canonical registry lists it.
+    expect(sitemapPathnames).not.toContain("/entities/itay-foyerstein");
+    expect(sitemapPathnames).toEqual(
+      expect.arrayContaining(
+        getPublicAuthoritySitemapPathnames().filter((pathname) => pathname !== "/entities/itay-foyerstein"),
+      ),
+    );
 
     expect(sitemapPathnames).toContain("/");
     expect(sitemapPathnames).not.toContain("/engineering-manager-coach");
@@ -81,6 +89,11 @@ describe("robots and sitemap", () => {
     expect(aboutMetadata.robots).toEqual({ index: true, follow: true });
     expect(faqMetadata.robots).toEqual({ index: true, follow: true });
     expect(methodologyMetadata.robots).toEqual({ index: true, follow: true });
+
+    // Section hubs carry the publication gate: not indexable, still followed.
+    const pillarsHubMetadata = await buildSectionHubMetadata({ params: Promise.resolve({ section: "pillars" }) });
+    expect(pillarsHubMetadata.robots).toEqual({ index: false, follow: true });
+    expect(pillarsHubMetadata.alternates).toEqual({ canonical: "/pillars" });
 
     const llmsBody = await (await getLlmsTxt()).text();
     const llmsRoutes = llmsBody
