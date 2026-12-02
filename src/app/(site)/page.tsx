@@ -24,6 +24,45 @@ const schema = {
   description: metadata.description,
 };
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "What is technical leadership coaching?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Practical 1:1 work on the decisions, authority, context and relationships in your engineering leadership role. We start with one real situation, test the first explanation, and choose a reversible leadership move.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Who is technical leadership coaching for?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Engineering Managers, Group Managers and Directors in growing B2B SaaS companies whose scope has grown but too much still depends on their direct involvement.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How long is a coaching engagement?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "12 weeks, 6 private 1:1 sessions, held every two weeks, with real leadership moves to try between them.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Do I need to provide contact details to receive a diagnosis?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "No. Contact is optional. If you choose to request a conversation, we ask for the details needed to respond.",
+      },
+    },
+  ],
+};
+
 export default function HomePage() {
   return (
     <div className="approved-home" id="top">
@@ -34,6 +73,10 @@ export default function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify([buildItayPersonJsonLd(), buildCoachingServiceJsonLd()]) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
       <header className="home-header">
