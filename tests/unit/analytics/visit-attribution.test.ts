@@ -56,6 +56,21 @@ describe("visit attribution", () => {
     expect(empty).toEqual({ attribution: {}, persist: true });
     const keptEmpty = firstTouchAttribution("{}", "?utm_source=community&utm_medium=whatsapp&utm_campaign=e3_community", "");
     expect(keptEmpty).toEqual({ attribution: {}, persist: false });
+
+    const corrupt = firstTouchAttribution(
+      "{bad",
+      "?utm_source=linkedin&utm_medium=post&utm_campaign=e2_post",
+      "https://www.linkedin.com/feed",
+    );
+    expect(corrupt).toEqual({
+      attribution: {
+        utm_source: "linkedin",
+        utm_medium: "post",
+        utm_campaign: "e2_post",
+        referrer: "https://www.linkedin.com",
+      },
+      persist: true,
+    });
   });
 
   it("sets a long-lived internal flag from ?internal=1 and refreshes the cookie later", () => {
