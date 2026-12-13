@@ -66,6 +66,25 @@ Coordination rules:
 - If a task touches shared contracts, the owner must declare the lock scope in the task metadata.
 - A task may not move to `completed` until validation passes.
 
+### Task 108 - One Decision Review landing page
+
+State: `review`
+Lane: landing content
+Owner: Dot
+Branch: `dot/one-decision-review`
+
+Goal: Give engineering managers a way to turn one repeated escalation into a decision brief and a clear optional path to a fit conversation.
+
+Scope and source: English-first content at `/one-decision-review`, based on the owner-requested example and public The Push decision-dependency positioning. Treat the release example as illustrative, never client proof. Target question: "How do I stop routine engineering decisions from escalating to me?" Entity: The Push by Itay Foyerstein. Related links: `/method` and `/book-a-fit-call`. CTA: copy the prompt first; request a fit conversation after seeing value.
+
+Files expected to change: `PLANS.md`, `src/app/(site)/one-decision-review/page.tsx`, `src/app/(site)/one-decision-review/prompt-copy.tsx`.
+
+Out of scope: Publication, navigation or sitemap changes, form submissions, new analytics, any change to PR #30, and collection of team details on the site.
+
+Data contracts and agent permissions affected: None.
+
+Validation and acceptance: Review responsive layout and keyboard flow in preview, confirm accessible copy success and manual fallback, verify the plain text reference section and existing fit form link, and require CI checks before merge.
+
 ## Release Freeze
 
 Feature development is frozen until `RELEASE_READINESS_CHECKLIST.md` passes.
