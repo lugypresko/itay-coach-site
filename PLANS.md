@@ -4935,3 +4935,26 @@ Verification notes:
 - PR #25 Typecheck, Lint, Test, and Build checks passed; merged as `7e9a8f1b520064ecb3651b376640164a26d237ad`.
 - Live production `/diagnostic` returns `robots: index, follow`, canonical `https://itayfoyerstein.com/diagnostic`, and `/sitemap.xml` includes `/diagnostic`.
 
+
+### Task 107 - Add the two-release exercise to the homepage
+
+State: `review`
+Lane: homepage content
+Owner: Dot
+Branch: `dot/homepage-two-release-exercise`
+
+Goal: Give engineering managers a concrete way to test whether a recurring release decision still depends on them, without adding a page.
+
+Scope: Add a visible, English-first exercise next to the existing diagnostic invitation. Keep the current diagnostic link, query/pattern handling and analytics. Target question: “How do I stop being the bottleneck as an engineering manager?” Entity: The Push / Itay Foyerstein. Source context: the owner-approved two-release exercise and the existing homepage’s decision-dependency framing. The example is hypothetical, not a claim about a client or result. CTA: existing “Start with my case.”
+
+Out of scope: Changes to routes, metadata, the selector, the diagnostic, pricing, schemas, agent permissions or production publishing.
+
+Files expected to change: `src/app/(site)/page.tsx`, `src/styles/approved-homepage.css`, `PLANS.md`.
+
+Data contracts affected: None. Agent permissions affected: None.
+
+Validation: Check the homepage renders the ordered exercise steps beside the unchanged CTA, confirm no new route, run homepage pattern tests, typecheck and targeted lint, and inspect the diff. Where possible, render and check desktop and mobile without completing a form.
+
+Acceptance criteria: An engineering manager can name a decision owner, define when to escalate and count recurring decisions that return over two releases. The existing diagnosis invitation and tracking are unchanged. The change stays in review until approved.
+
+Verification status: Static placement, unchanged CTA and diff checks passed. Local npm dependency download failed; full checks pending in CI.
