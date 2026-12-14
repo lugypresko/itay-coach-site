@@ -1,0 +1,23 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Fast Code. Slow Org.",
+  description: "Itay Foyerstein on AI, delivery, and the decisions that shape engineering work.",
+  alternates: { canonical: "https://itayfoyerstein.com/fast-code-slow-org" },
+  robots: { index: true, follow: true },
+};
+
+export default function Series() {
+  return (
+    <section style={{ maxWidth: 780, margin: "auto", padding: "5rem 6% 8rem" }}>
+      <p>THE PUSH / ITAY FOYERSTEIN</p>
+      <h1 style={{ fontSize: "clamp(40px, 6vw, 72px)", lineHeight: 1.05, margin: "1rem 0" }}>Fast Code. Slow Org.</h1>
+      <p>Field notes for leaders bringing AI into engineering teams.</p>
+      <h2 style={{ fontSize: 28, marginTop: 48, lineHeight: 1.25 }}>
+        <Link href="/fast-code-slow-org/01">01 · Your developers are 30% faster. Why isn’t your roadmap?</Link>
+      </h2>
+      <p>Trace a release from code to customer in a 20-minute staff meeting exercise.</p>
+    </section>
+  );
+}
