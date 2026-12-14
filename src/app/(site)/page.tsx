@@ -201,6 +201,15 @@ export default function HomePage() {
             <p className="final-copy">Bring one current decision, review, escalation or meeting that keeps coming back to you. You get a working read before deciding whether a conversation makes sense.</p>
             <div className="flow" aria-label="Diagnostic steps"><span>Case</span><span>Context</span><span>Hypothesis</span><span>Experiment</span></div>
             <HomeV3TrackedLink className="btn final-link">Start with my case</HomeV3TrackedLink>
+            <article className="release-exercise" aria-labelledby="two-release-exercise">
+              <h3 id="two-release-exercise">Try this over your next two releases</h3>
+              <p>Pick one routine release decision that keeps coming back to you. For example: can we ship with a known minor bug?</p>
+              <ol>
+                <li>Name who makes that call on the team.</li>
+                <li>Agree on what they can decide without you and which risks they should escalate.</li>
+                <li>After two releases, count how often that decision still came back to you. If it did, ask what was missing: authority, information, or practice.</li>
+              </ol>
+            </article>
           </div>
         </section>
       </main>

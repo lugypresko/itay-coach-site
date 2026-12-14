@@ -168,6 +168,11 @@ body:has(.approved-home) .site-frame > .site-footer { display: none; }
 .approved-home .flow { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0; }
 .approved-home .flow span { padding: 6px 14px; border: 2px solid var(--home-ink); border-radius: 999px; font-size: 14px; font-weight: 600; }
 .approved-home .final-link { background: var(--home-dark); color: #f4f2e9; border-color: var(--home-dark); }
+.approved-home .release-exercise { max-width: 620px; margin: 32px auto 0 0; padding-top: 22px; border-top: 1px solid currentColor; text-align: left; }
+.approved-home .release-exercise h3 { margin: 0 0 8px; font-size: 20px; line-height: 1.25; }
+.approved-home .release-exercise p { margin: 0; }
+.approved-home .release-exercise ol { margin: 12px 0 0; padding-inline-start: 1.35em; list-style: decimal outside; }
+.approved-home .release-exercise li + li { margin-top: 6px; }
 .approved-home .home-footer { padding: 28px 0 max(28px, env(safe-area-inset-bottom, 0px)); color: var(--home-muted); font-size: 14px; }
 
 @media (prefers-color-scheme: dark) {
