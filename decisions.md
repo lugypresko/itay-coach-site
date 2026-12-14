@@ -374,3 +374,8 @@ This file is the project’s single append-only decision record. New decisions a
 - Decision: The first page of a browser tab stores `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, and the referrer origin. Diagnostic API calls forward that payload. `diagnostic_started`, `diagnostic_completed`, `diagnostic_step`, `booking_offered`, and `booking_clicked` receive those properties after sanitizing away emails, paths, and queries. `?internal=1` sets a long-lived flag, and later events from that browser carry `internal: true` instead of being dropped. `diagnostic_step` fires once per answered question. `booking_clicked` fires once per diagnostic session.
 - Context: `src/lib/analytics/visit-attribution.ts`; `src/lib/analytics/posthog-server.ts`; `src/app/api/diagnostic/v3/route.ts`; `src/components/diagnostic/diagnostic-v3.tsx`; `AGENTS.md` measurement rules.
 - Consequences: PostHog can group started and completed events by campaign with internal traffic excluded. Indexability of `/diagnostic` stays in the separate indexability change.
+
+## DEC-20261214-FCSO — Fast Code. Slow Org.
+
+- Owner approved article 01 and the series template on 2026-12-14. Publish one verified English article every two days. Use anonymized, documented experience and label assumptions.
+- Context: PLANS.md FCSO-01, src/app/(site)/fast-code-slow-org/01/page.tsx and the deployment of PR #26. The 30% example is illustrative.
