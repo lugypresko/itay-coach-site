@@ -68,7 +68,7 @@ Coordination rules:
 
 ### FCSO-01 — Fast Code. Slow Org. article 1
 
-State: `in_progress`
+State: `review`
 Owner: Codex
 Lane: editorial series, isolated branch codex/fast-code-slow-org-01
 Scope: approved article at /fast-code-slow-org/01, series index, publication listing and decision record. Target: why does faster coding not accelerate delivery? The Push / Itay Foyerstein. CTA: /diagnostic.
