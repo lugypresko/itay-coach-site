@@ -55,6 +55,7 @@ export interface FixedPublicationSurfaceRoute {
 const revisedRoutes = new Set(["/", "/about", "/the-push-methodology", "/he/problems/product-engineering-misalignment", "/pillars/tech-leadership-coaching", "/problems/cto-becomes-the-bottleneck", "/problems/product-engineering-misalignment"]);
 const revisionDate = new Date("2026-10-22T00:00:00.000Z");
 function reviewedDate(pathname: string, source?: Date) {
+  if (pathname === "/fast-code-slow-org" || pathname === "/fast-code-slow-org/01") return new Date("2026-12-14T00:00:00Z");
   if (!revisedRoutes.has(pathname)) return source;
   return source && source > revisionDate ? source : revisionDate;
 }
@@ -72,6 +73,8 @@ function contentLastModified(record: { updatedAt?: string | Date | null; lastRev
 // routes remain available to the authority engine, but are not advertised to
 // crawlers until they have their own publication decision.
 export const indexableFixedPathnames = new Set([
+  "/fast-code-slow-org",
+  "/fast-code-slow-org/01",
   "/diagnostic",
   "/",
   "/about",
@@ -87,6 +90,8 @@ export const indexableFixedPathnames = new Set([
 const llmsFixedPathnames = indexableFixedPathnames;
 
 export const fixedPublicationSurfaceRoutes: FixedPublicationSurfaceRoute[] = [
+  "/fast-code-slow-org",
+  "/fast-code-slow-org/01",
   "/diagnostic",
   "/",
   "/about",
