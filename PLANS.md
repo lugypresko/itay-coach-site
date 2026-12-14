@@ -66,6 +66,14 @@ Coordination rules:
 - If a task touches shared contracts, the owner must declare the lock scope in the task metadata.
 - A task may not move to `completed` until validation passes.
 
+### FCSO-01 — Fast Code. Slow Org. article 1
+
+State: `in_progress`
+Owner: Codex
+Lane: editorial series, isolated branch codex/fast-code-slow-org-01
+Scope: approved article at /fast-code-slow-org/01, series index, publication listing and decision record. Target: why does faster coding not accelerate delivery? The Push / Itay Foyerstein. CTA: /diagnostic.
+Evidence: owner-approved Fast-Code-Slow-Org-01.html, PR #26 rollout, Copilot experiment and DORA 2025. Check content parity, links, CI and production.
+
 ## Release Freeze
 
 Feature development is frozen until `RELEASE_READINESS_CHECKLIST.md` passes.
