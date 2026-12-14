@@ -41,7 +41,7 @@ export default function Article() {
       <li><strong>Ten minutes.</strong> Open the release thread. Find the longest stretch when the item was ready for someone else to act. What were they waiting for? Find the message that finally let the work move.</li>
       <li><strong>Five minutes.</strong> Ask what would have happened if the code had arrived a day earlier. If the answer is “we’d still have waited until Thursday,” give one person responsibility for testing a change to that Thursday decision.</li></ol>
       <p>For the next two releases, record the wait, the customer date and any rework. Keep the quality checks in place. See whether making the decision earlier actually helped.</p>
-      <aside><strong>Which decision is holding up your release?</strong><br />Bring one recent example to the <a href="/diagnostic">leadership diagnostic</a>. You’ll get a first read before you’re asked for contact details.</aside>
+      <aside><strong>Which decision is holding up your release?</strong><br />Bring one recent example to the <Link href="/diagnostic">leadership diagnostic</Link>. You’ll get a first read before you’re asked for contact details.</aside>
       <div className="author-line">Itay Foyerstein / The Push</div>
     </article>
   );
