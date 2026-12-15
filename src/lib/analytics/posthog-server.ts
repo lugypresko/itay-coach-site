@@ -8,7 +8,7 @@
  * data. Allowed properties are coarse enums or route names (`language`,
  * `persona`, `role`, `company_size_band`, `route`, `reason_codes`,
  * `question_id`), campaign tokens (`utm_source`, `utm_medium`, `utm_campaign`,
- * `utm_content`), a referrer origin, a boolean `internal` flag, and an integer
+ * `utm_content`), a series article ID, a referrer origin, a boolean `internal` flag, and an integer
  * `step_index` from 0 to 8. Email, name, company name, free-text notes, URL
  * paths, query strings, IP address and user agent are forbidden here, now and
  * in any later call site.
@@ -61,6 +61,7 @@ export type FunnelEventProperties = {
   utm_medium?: string;
   utm_campaign?: string;
   utm_content?: string;
+  article_id?: string;
   referrer?: string;
   question_id?: string;
   internal?: boolean;

@@ -16,7 +16,7 @@ export const INTERNAL_COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 400;
 export const UTM_FIELDS = ["utm_source", "utm_medium", "utm_campaign", "utm_content"] as const;
 
 export type UtmField = (typeof UTM_FIELDS)[number];
-export type VisitAttribution = Partial<Record<UtmField | "referrer", string>>;
+export type VisitAttribution = Partial<Record<UtmField | "referrer" | "article_id", string>>;
 
 const UTM_VALUE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
 
@@ -49,6 +49,9 @@ export function sanitizeAttribution(input: unknown): VisitAttribution {
   for (const key of UTM_FIELDS) {
     const value = sanitizeUtmValue(record[key]);
     if (value) output[key] = value;
+  }
+  if (typeof record.article_id === "string" && /^fcso_(?:0[1-9]|1[0-9]|20)$/.test(record.article_id)) {
+    output.article_id = record.article_id;
   }
   const referrer = referrerOrigin(record.referrer);
   if (referrer) output.referrer = referrer;
@@ -156,7 +159,11 @@ export function captureVisitInBrowser(): VisitAttribution {
     }
     if (result.internalFlagToStore) localStorage.setItem(INTERNAL_TRAFFIC_STORAGE_KEY, "1");
     if (result.cookie) document.cookie = result.cookie;
-    return result.attribution;
+    // CTA context belongs to this diagnostic URL only, never to stored acquisition.
+    return sanitizeAttribution({
+      ...result.attribution,
+      article_id: new URLSearchParams(window.location.search).get("article_id"),
+    });
   } catch {
     return {};
   }
