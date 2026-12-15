@@ -379,3 +379,8 @@ This file is the project’s single append-only decision record. New decisions a
 
 - Owner approved article 01 and the series template on 2026-12-14. Publish one verified English article every two days. Use anonymized, documented experience and label assumptions.
 - Context: PLANS.md FCSO-01, src/app/(site)/fast-code-slow-org/01/page.tsx and the deployment of PR #26. The 30% example is illustrative.
+
+## DEC-20261215-FCSO — Separate article links from acquisition
+
+- External distribution uses utm_content=fcso_NN with the existing E1/E2/E3 campaigns. Each series CTA uses /diagnostic?article_id=fcso_NN (01 through 20). Use the start event for session attribution if a reader resumes on a different URL. Exclude internal traffic.
+- Context: src/app/(site)/fast-code-slow-org/01/page.tsx, src/lib/analytics/visit-attribution.ts and src/app/api/diagnostic/v3/route.ts.
