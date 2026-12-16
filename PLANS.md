@@ -4950,3 +4950,12 @@ Goal: Help technology leaders identify delivery and AI adoption decisions and re
 Scope: English question hub and topic pages. No ranking, publication, migrations, permission changes. Existing article_id also allows fixed FAQ IDs.
 Files: PLANS.md, decisions.md, src/app/(site)/fast-code-slow-org and src/lib/{publication-surface-projection,analytics/visit-attribution}.ts.
 Acceptance and verification: 100 distinct questions, visible answers matching markup, reviewed source links, CTA, CI and Preview checks. Human publication gate remains.
+
+### FCSO-02 — The fastest code in your company is waiting for review.
+State: `review`
+Owner: Codex
+Lane: editorial series, isolated branch codex/fast-code-slow-org-02
+Goal: Help CTOs distinguish review wait from preparation and merge delays.
+Scope: approved article 02, series index, publication projection and decision record. No other issue, permissions or contract changes.
+Evidence: original Fast-Code-Slow-Org-02-06.md section 02, PR #25 and Task 105, Google Engineering Practices on review speed.
+Acceptance: original copy, 20-minute exercise, source and diagnostic attribution. Check CI, Preview and live routes, canonical, sitemap and indexing directives.
