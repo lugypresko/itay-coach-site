@@ -15,6 +15,10 @@ export default function Series() {
       <h1 style={{ fontSize: "clamp(40px, 6vw, 72px)", lineHeight: 1.05, margin: "1rem 0" }}>Fast Code. Slow Org.</h1>
       <p>Field notes for leaders bringing AI into engineering teams.</p>
       <h2 style={{ fontSize: 28, marginTop: 48, lineHeight: 1.25 }}>
+        <Link href="/fast-code-slow-org/02">02 · The fastest code in your company is waiting for review.</Link>
+      </h2>
+      <p>Use five pull requests to find out when a reviewer could first have acted.</p>
+      <h2 style={{ fontSize: 28, marginTop: 48, lineHeight: 1.25 }}>
         <Link href="/fast-code-slow-org/01">01 · Your developers are 30% faster. Why isn’t your roadmap?</Link>
       </h2>
       <p>Trace a release from code to customer in a 20-minute staff meeting exercise.</p>

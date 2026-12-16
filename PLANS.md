@@ -4952,7 +4952,7 @@ Files: PLANS.md, decisions.md, src/app/(site)/fast-code-slow-org and src/lib/{pu
 Acceptance and verification: 100 distinct questions, visible answers matching markup, reviewed source links, CTA, CI and Preview checks. Human publication gate remains.
 
 ### FCSO-02 — The fastest code in your company is waiting for review.
-State: `in_progress`
+State: `review`
 Owner: Codex
 Lane: editorial series, isolated branch codex/fast-code-slow-org-02
 Goal: Help CTOs distinguish review wait from preparation and merge delays.

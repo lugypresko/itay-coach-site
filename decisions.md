@@ -388,3 +388,7 @@ This file is the project’s single append-only decision record. New decisions a
 ## DEC-20261216-AEO — Leadership answers preview
 - Keep engagement questions at /faq. Separate 10 operational topics under the series. Preserve first-touch attribution with fixed fcso_faq_* CTA IDs. No question ranking or automatic publication.
 - Context: PLANS.md EXP-002-AEO, src/app/(site)/fast-code-slow-org/answers/topics.ts and src/lib/analytics/visit-attribution.ts.
+
+## DEC-20261216-FCSO-02 — Review queue
+- Publish only issue 02 under the owner's series approval, conditional on CI and Preview. Distinguish first response from completion. Keep the Monday–Thursday timeline illustrative. Use fcso_02 for the diagnostic CTA.
+- Context: PLANS.md FCSO-02 and Task 105, PR #25, src/app/(site)/fast-code-slow-org/02/page.tsx and its Google Engineering Practices reference.
