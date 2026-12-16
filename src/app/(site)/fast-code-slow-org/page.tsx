@@ -18,6 +18,10 @@ export default function Series() {
         <Link href="/fast-code-slow-org/01">01 · Your developers are 30% faster. Why isn’t your roadmap?</Link>
       </h2>
       <p>Trace a release from code to customer in a 20-minute staff meeting exercise.</p>
+      <h2 style={{ fontSize: 28, marginTop: 48, lineHeight: 1.25 }}>
+        <Link href="/fast-code-slow-org/answers">100 questions for engineering and product leaders</Link>
+      </h2>
+      <p>Explore AI costs, delivery, ownership and the decisions behind them.</p>
     </section>
   );
 }

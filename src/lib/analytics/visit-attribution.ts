@@ -50,7 +50,8 @@ export function sanitizeAttribution(input: unknown): VisitAttribution {
     const value = sanitizeUtmValue(record[key]);
     if (value) output[key] = value;
   }
-  if (typeof record.article_id === "string" && /^fcso_(?:0[1-9]|1[0-9]|20)$/.test(record.article_id)) {
+  const allowedArticle = /^fcso_(?:0[1-9]|1[0-9]|20|faq_(?:hub|ai-roi|delivery|ownership|agents|productivity|adoption|product|cost|board|advisory))$/;
+  if (typeof record.article_id === "string" && allowedArticle.test(record.article_id)) {
     output.article_id = record.article_id;
   }
   const referrer = referrerOrigin(record.referrer);

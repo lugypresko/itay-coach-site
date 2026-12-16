@@ -1,0 +1,16 @@
+.wrap{max-width:68rem;margin:auto;padding:clamp(2rem,6vw,5rem) 5% 6rem;color:var(--color-text);overflow-wrap:anywhere}
+.wrap h1{font-size:clamp(2.3rem,6vw,4.75rem);max-width:21ch;line-height:1.05;letter-spacing:-.045em;margin:1.5rem 0}
+.wrap p,.wrap li{font-size:1.1rem;line-height:1.65;max-width:65ch;margin:.8rem 0}
+.wrap a{text-decoration:underline;text-underline-offset:.2em;color:inherit}
+.wrap .lead{font-size:clamp(1.25rem,2vw,1.55rem);max-width:52ch;line-height:1.45}
+.kicker{font:700 .83rem/1.5 var(--font-sans);text-transform:uppercase;letter-spacing:.07em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1rem;margin:2.4rem 0}
+.grid a{display:flex;flex-direction:column;justify-content:space-between;gap:1.25rem;padding:1.5rem;background:var(--color-surface);border:1px solid var(--color-border);text-decoration:none}
+.grid a:hover,.grid a:focus-visible{border-color:currentColor;background:var(--color-surface-muted)}
+.grid strong,.wrap h2,.wrap aside strong{font-size:clamp(1.4rem,2.6vw,1.85rem);line-height:1.2;letter-spacing:-.02em}
+.wrap ol{list-style:decimal;padding-left:1.6rem;margin:2rem 0}
+.wrap section{border-top:1px solid var(--color-border);padding:1.6rem 0;scroll-margin-top:6rem;max-width:48rem}
+.wrap section:target h2{border-left:.35rem solid var(--color-text);padding-left:.85rem}
+.wrap aside{padding:clamp(1.25rem,4vw,2.5rem);background:var(--color-text);color:var(--color-surface);margin:2rem 0}
+.wrap aside p{color:inherit}
+.wrap aside a{color:var(--color-accent);font-weight:700}
