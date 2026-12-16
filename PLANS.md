@@ -4943,3 +4943,10 @@ Verification notes:
 - PR #25 Typecheck, Lint, Test, and Build checks passed; merged as `7e9a8f1b520064ecb3651b376640164a26d237ad`.
 - Live production `/diagnostic` returns `robots: index, follow`, canonical `https://itayfoyerstein.com/diagnostic`, and `/sitemap.xml` includes `/diagnostic`.
 
+
+## EXP-002-AEO | Engineering leadership questions
+State: in_progress
+Goal: Help technology leaders identify delivery and AI adoption decisions and reach the diagnostic.
+Scope: English question hub and topic pages. No ranking, publication, migrations, changes to permissions or data contracts.
+Files: PLANS.md, decisions.md, src/app/(site)/fast-code-slow-org and sitemap.ts.
+Acceptance and verification: 100 distinct questions, visible answers matching markup, reviewed source links, CTA, CI and Preview checks. Human publication gate remains.
