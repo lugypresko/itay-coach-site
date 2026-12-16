@@ -4950,3 +4950,9 @@ Goal: Help technology leaders identify delivery and AI adoption decisions and re
 Scope: English question hub and topic pages. No ranking, publication, migrations, permission changes. Existing article_id also allows fixed FAQ IDs.
 Files: PLANS.md, decisions.md, src/app/(site)/fast-code-slow-org and src/lib/{publication-surface-projection,analytics/visit-attribution}.ts.
 Acceptance and verification: 100 distinct questions, visible answers matching markup, reviewed source links, CTA, CI and Preview checks. Human publication gate remains.
+
+## EXP-002-AEO-2 | Expand the 100 answers
+State: in_progress
+Goal and scope: English decision guides with an example, actions and metrics in src/app/(site)/fast-code-slow-org/answers. Preserve URLs, CTA attribution and schema parity.
+Out of scope: production, new infrastructure, permissions and contract changes.
+Acceptance: review 100 answers of 150–300 words, 3–5 points each, illustrative cases labelled, no invented outcomes. Verify CI and rendered Preview against JSON-LD before human publication approval.
