@@ -4945,8 +4945,8 @@ Verification notes:
 
 
 ## EXP-002-AEO | Engineering leadership questions
-State: in_progress
+State: in_review
 Goal: Help technology leaders identify delivery and AI adoption decisions and reach the diagnostic.
-Scope: English question hub and topic pages. No ranking, publication, migrations, changes to permissions or data contracts.
-Files: PLANS.md, decisions.md, src/app/(site)/fast-code-slow-org and sitemap.ts.
+Scope: English question hub and topic pages. No ranking, publication, migrations, permission changes. Existing article_id also allows fixed FAQ IDs.
+Files: PLANS.md, decisions.md, src/app/(site)/fast-code-slow-org and src/lib/{publication-surface-projection,analytics/visit-attribution}.ts.
 Acceptance and verification: 100 distinct questions, visible answers matching markup, reviewed source links, CTA, CI and Preview checks. Human publication gate remains.

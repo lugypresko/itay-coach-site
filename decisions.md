@@ -384,3 +384,7 @@ This file is the project’s single append-only decision record. New decisions a
 
 - External distribution uses utm_content=fcso_NN with the existing E1/E2/E3 campaigns. Each series CTA uses /diagnostic?article_id=fcso_NN (01 through 20). Use the start event for session attribution if a reader resumes on a different URL. Exclude internal traffic.
 - Context: src/app/(site)/fast-code-slow-org/01/page.tsx, src/lib/analytics/visit-attribution.ts and src/app/api/diagnostic/v3/route.ts.
+
+## DEC-20261216-AEO — Leadership answers preview
+- Keep engagement questions at /faq. Separate 10 operational topics under the series. Preserve first-touch attribution with fixed fcso_faq_* CTA IDs. No question ranking or automatic publication.
+- Context: PLANS.md EXP-002-AEO, src/app/(site)/fast-code-slow-org/answers/topics.ts and src/lib/analytics/visit-attribution.ts.
