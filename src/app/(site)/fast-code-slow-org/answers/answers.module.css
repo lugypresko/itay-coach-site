@@ -14,3 +14,15 @@
 .wrap aside{padding:clamp(1.25rem,4vw,2.5rem);background:var(--color-text);color:var(--color-surface);margin:2rem 0}
 .wrap aside p{color:inherit}
 .wrap aside a{color:var(--color-accent);font-weight:700}
+
+.wrap section h3{font-size:1.08rem;line-height:1.4;margin:1.45rem 0 .25rem;font-weight:750}
+.wrap section h3+p{margin-top:.3rem}
+.wrap ul{list-style:disc outside;padding-left:1.4rem;margin:1.4rem 0}
+.wrap ul li{padding-left:.3rem;margin:.55rem 0}
+.case{background:var(--color-surface);padding:1.2rem clamp(1rem,3vw,1.65rem);border-left:4px solid var(--color-text);margin:1.5rem 0}
+.wrap .case h3{margin-top:0}
+.case table{border-collapse:collapse;table-layout:fixed;width:100%;font-size:1rem;line-height:1.45;margin-top:1rem}
+.case th,.case td{border-top:1px solid var(--color-border);padding:.65rem .35rem;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.case thead{background:var(--color-surface-muted)}
+.case tbody th{font-weight:500}
+.wrap .back{display:inline-block;margin:1rem 0;font-size:.95rem}

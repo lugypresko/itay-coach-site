@@ -4959,3 +4959,9 @@ Goal: Help CTOs distinguish review wait from preparation and merge delays.
 Scope: approved article 02, series index, publication projection and decision record. No other issue, permissions or contract changes.
 Evidence: original Fast-Code-Slow-Org-02-06.md section 02, PR #25 and Task 105, Google Engineering Practices on review speed.
 Acceptance: original copy, 20-minute exercise, source and diagnostic attribution. Check CI, Preview and live routes, canonical, sitemap and indexing directives.
+
+## EXP-002-AEO-2 | Expand the 100 answers
+State: review
+Goal and scope: English decision guides with an example, actions and metrics in src/app/(site)/fast-code-slow-org/answers. Preserve URLs, CTA attribution and schema parity.
+Out of scope: production, new infrastructure, permissions and contract changes.
+Acceptance: review 100 answers of 150–300 words, 3–5 points each, illustrative cases labelled, no invented outcomes. Verify CI and rendered Preview against JSON-LD before human publication approval.
