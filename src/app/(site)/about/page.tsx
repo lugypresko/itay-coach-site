@@ -3,7 +3,7 @@ import { buildItayPersonJsonLd } from "@/lib/public-schema";
 import type { Metadata } from "next";
 import { BrandPage } from "@/components/brand-page";
 const page = {
-  "title": "I have worked inside the problems I now help leaders navigate.",
+  "title": "About Itay Foyerstein — Tech Leadership Coach",
   "heading": "I have worked inside the problems I now help leaders navigate.",
   "path": "/about",
   "sections": [
@@ -25,5 +25,5 @@ const page = {
     }
   ]
 };
-export const metadata: Metadata = {title:page.title,description:page.sections[0]?.body,alternates:{canonical:page.path},robots:{index:true,follow:true},openGraph:{title:page.title,description:page.sections[0]?.body,url:page.path,type:"website"}};
-export default function Page(){return <BrandPage page={page}><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(buildItayPersonJsonLd())}}/><nav aria-label="Related leadership situations"><Link href="/problems/cto-becomes-the-bottleneck">CTO decision bottlenecks</Link>{" · "}<Link href="/problems/vp-rnd-losing-execution-control">VP R&amp;D execution control</Link>{" · "}<Link href="/problems/engineering-managers-stuck-in-firefighting">Engineering manager firefighting</Link></nav></BrandPage>}
+export const metadata: Metadata = {title:page.title,description:page.sections[0]?.body,alternates:{canonical:page.path},robots:{index:true,follow:true},openGraph:{title:page.title,description:page.sections[0]?.body,url:page.path,type:"website",images:["/og-default.png"],siteName:"The Push",locale:"en_US"}};
+export default function Page(){return <BrandPage page={page}><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(buildItayPersonJsonLd())}}/><nav aria-label="Related leadership situations"><Link href="/problems/cto-becomes-the-bottleneck">CTO decision bottlenecks</Link>{" · "}<Link href="/problems/vp-rnd-losing-execution-control">VP R&amp;D execution control</Link>{" · "}<Link href="/problems/engineering-managers-stuck-in-firefighting">Engineering manager firefighting</Link>{" · "}<Link href="/entities/itay-foyerstein">Itay Foyerstein</Link>{" · "}<Link href="/pillars/tech-leadership-coaching">Technical leadership coaching</Link></nav></BrandPage>}

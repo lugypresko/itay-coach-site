@@ -12,6 +12,8 @@ export function buildItayPersonJsonLd() {
     jobTitle: "Tech Leadership Coach",
     image: "https://itayfoyerstein.com/itay-home-photo.jpg",
     homeLocation: { "@type": "Country", name: "Israel" },
+    knowsLanguage: ["he", "en"],
+    worksFor: { "@id": "https://itayfoyerstein.com/entities/the-push#organization" },
     knowsAbout: ["Technical leadership", "Engineering management", "Decision ownership", "Cross-team execution"],
     url: "https://itayfoyerstein.com/",
     sameAs: [ITAY_LINKEDIN],
@@ -167,5 +169,17 @@ export function buildCoachingServiceJsonLd() {
     description: "12 weeks, 6 private 1:1 sessions, focused on one real leadership problem.",
     provider: { "@id": "https://itayfoyerstein.com/#itay" },
     url: "https://itayfoyerstein.com/",
+  };
+}
+
+export function buildPushOrganizationJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://itayfoyerstein.com/entities/the-push#organization",
+    name: "The Push",
+    url: "https://itayfoyerstein.com/entities/the-push",
+    member: { "@id": "https://itayfoyerstein.com/#itay" },
+    makesOffer: { "@type": "Offer", itemOffered: { "@id": "https://itayfoyerstein.com/#coaching" } },
   };
 }

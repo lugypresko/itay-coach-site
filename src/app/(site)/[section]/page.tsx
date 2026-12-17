@@ -49,6 +49,14 @@ export default async function SectionLandingPage({ params }: SectionPageProps) {
 
   const sectionPages = canonicalAuthorityPages.filter((page) => page.section === section);
 
+  if (section === "pillars") {
+    return <main id="main-content" className="content-shell">
+      <h1>Technical leadership coaching</h1>
+      {sectionPages.map(item => <p key={item.slug}><Link href={`/pillars/${item.slug}`}>{item.title}</Link></p>)}
+      <p><Link href="/diagnostic">Try the leadership diagnostic</Link></p>
+    </main>;
+  }
+
   return (
     <main className="content-shell">
       <header className="content-hero content-hero-split">

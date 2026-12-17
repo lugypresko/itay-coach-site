@@ -1,3 +1,5 @@
+import { buildCoachingServiceJsonLd, buildItayPersonJsonLd, buildPushOrganizationJsonLd } from "@/lib/public-schema";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { BrandPage } from "@/components/brand-page";
 const page = {
@@ -32,12 +34,8 @@ const page = {
     {
       "heading": "When it may not fit",
       "body": "If the main issue requires staffing, technical training, a formal performance process or a change in organizational authority, coaching alone may not be the right response."
-    },
-    {
-      "heading": "Sponsor link",
-      "body": "Discuss support for a manager → `/contact`"
     }
   ]
 };
-export const metadata: Metadata = {title:page.title,description:page.sections[0]?.body,alternates:{canonical:page.path},robots:{index:true,follow:true},openGraph:{title:page.title,description:page.sections[0]?.body,url:page.path,type:"website"}};
-export default function Page(){return <BrandPage page={page}></BrandPage>}
+export const metadata: Metadata = {title:page.title,description:page.sections[0]?.body,alternates:{canonical:page.path},robots:{index:true,follow:true},openGraph:{title:page.title,description:page.sections[0]?.body,url:page.path,type:"website",images:["/og-default.png"],siteName:"The Push",locale:"en_US"}};
+export default function Page(){return <BrandPage page={page}><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([buildItayPersonJsonLd(), buildCoachingServiceJsonLd(), buildPushOrganizationJsonLd()]) }} /><p><Link href="/entities/itay-foyerstein">Itay Foyerstein</Link>{" · "}<Link href="/pillars/tech-leadership-coaching">Technical leadership coaching</Link></p></BrandPage>}

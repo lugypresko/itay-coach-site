@@ -4965,3 +4965,8 @@ State: review
 Goal and scope: English decision guides with an example, actions and metrics in src/app/(site)/fast-code-slow-org/answers. Preserve URLs, CTA attribution and schema parity.
 Out of scope: production, new infrastructure, permissions and contract changes.
 Acceptance: review 100 answers of 150–300 words, 3–5 points each, illustrative cases labelled, no invented outcomes. Verify CI and rendered Preview against JSON-LD before human publication approval.
+
+## EXP-002 technical integrity 2026-12-17
+State: in_progress
+Owner: Codex
+Scope: restore profile, clarify diagnostic access, repair metadata and links. Owner authorized technical release after CI and rendered preview. Preserve privacy, publication decisions and offers.

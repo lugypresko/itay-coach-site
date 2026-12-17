@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: ContentPageProps): Promise<Me
   const title = page.record.seoTitle.replace(/\s*\|\s*The Push\s*$/i, "");
 
   return {
-    title,
+    title: section === "pillars" ? `${title} — Itay Foyerstein` : title,
     description: publicDescription(page.pathname, page.record.seoDescription),
     alternates: { canonical: page.canonicalUrl },
     robots: page.publicationDecision.indexable ? { index: true, follow: true } : { index: false, follow: false },
@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: ContentPageProps): Promise<Me
       title: `${title} | The Push`,
       description: publicDescription(page.pathname, page.record.seoDescription),
       url: page.canonicalUrl,
-      type: "article",
+      type: "article", images: ["/og-default.png"], siteName: "The Push", locale: "en_US",
     },
   };
 }

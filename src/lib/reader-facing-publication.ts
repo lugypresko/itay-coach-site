@@ -90,7 +90,9 @@ export function toReaderFacingPublicContentPage(page: PublicContentPageModel): R
     title: page.record.title,
     slug: page.record.slug,
     description,
-    content: page.record.content,
+    content: page.pathname === "/pillars/tech-leadership-coaching"
+      ? page.record.content.replaceAll("**", "").replace("5 questions, no email required", "no email needed for your first read. Your full read requires your name and email")
+      : page.record.content,
     primaryCta: publicContentCta(page),
     relatedLinks: page.relatedLinks.map((link) => ({
       label: link.anchorText,
@@ -101,6 +103,16 @@ export function toReaderFacingPublicContentPage(page: PublicContentPageModel): R
     jsonLd: page.publicationDecision.indexable ? buildPageJsonLd(schemaPage) : [],
   };
 }
+
+// Do not advertise these unpublished destinations until their public routes resolve.
+const unavailableClusters = new Set([
+  "/clusters/engineering-manager-coach-for-strategic-leadership",
+  "/clusters/ai-era-leadership-operating-system-for-engineering-managers",
+  "/clusters/from-technical-expert-to-strategic-engineering-leader",
+  "/clusters/why-tech-leads-struggle-after-promotion",
+  "/clusters/coach-for-engineering-managers-stuck-as-the-bottleneck",
+  "/clusters/how-engineering-managers-become-bottlenecks-in-ai-assisted-teams"
+]);
 
 export function toReaderFacingProblemPage(page: ProblemPageModel): ReaderFacingProblemPage {
   return {
@@ -118,7 +130,7 @@ export function toReaderFacingProblemPage(page: ProblemPageModel): ReaderFacingP
       ctaType: "diagnostic",
     },
     relatedFrameworks: page.record.relatedFrameworks.map((link) => ({ label: link.label, href: link.href })),
-    relatedClusters: page.record.relatedClusters.map((link) => ({ label: link.label, href: link.href })),
+    relatedClusters: page.record.relatedClusters.filter(link => !unavailableClusters.has(link.href)).map((link) => ({ label: link.label, href: link.href })),
     jsonLd: buildProblemPageJsonLd(page),
   };
 }
