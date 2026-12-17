@@ -56,8 +56,8 @@ const answerPaths = ["", "/ai-roi", "/delivery", "/ownership", "/agents", "/prod
 const revisedRoutes = new Set(["/", "/about", "/the-push-methodology", "/he/problems/product-engineering-misalignment", "/pillars/tech-leadership-coaching", "/problems/cto-becomes-the-bottleneck", "/problems/product-engineering-misalignment"]);
 const revisionDate = new Date("2026-10-22T00:00:00.000Z");
 function reviewedDate(pathname: string, source?: Date) {
-  if (answerPaths.includes(pathname)) return new Date("2026-12-16T00:00:00Z");
-  if (pathname === "/fast-code-slow-org" || pathname === "/fast-code-slow-org/01") return new Date("2026-12-14T00:00:00Z");
+  if (pathname === "/fast-code-slow-org" || pathname === "/fast-code-slow-org/02" || answerPaths.includes(pathname)) return new Date("2026-12-16T00:00:00Z");
+  if (pathname === "/fast-code-slow-org/01") return new Date("2026-12-14T00:00:00Z");
   if (!revisedRoutes.has(pathname)) return source;
   return source && source > revisionDate ? source : revisionDate;
 }
@@ -78,6 +78,7 @@ export const indexableFixedPathnames = new Set([
   ...answerPaths,
   "/fast-code-slow-org",
   "/fast-code-slow-org/01",
+  "/fast-code-slow-org/02",
   "/diagnostic",
   "/",
   "/about",
@@ -96,6 +97,7 @@ export const fixedPublicationSurfaceRoutes: FixedPublicationSurfaceRoute[] = [
   ...answerPaths,
   "/fast-code-slow-org",
   "/fast-code-slow-org/01",
+  "/fast-code-slow-org/02",
   "/diagnostic",
   "/",
   "/about",
