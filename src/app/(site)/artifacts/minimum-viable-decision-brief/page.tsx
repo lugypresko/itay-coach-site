@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Minimum Viable Decision Brief",
   description: "A one-page decision brief for aligning Product and Engineering without slowing learning.",
   alternates: { canonical },
-  openGraph: { title: "Minimum Viable Decision Brief | The Push", description: "A small artifact for clearer Product and Engineering decisions.", url: canonical, type: "article" },
+  openGraph: { title: "Minimum Viable Decision Brief | The Push", description: "A small artifact for clearer Product and Engineering decisions.", url: canonical, type: "article", images: ["/og-default.png"] },
   robots: { index: true, follow: true },
 };
 

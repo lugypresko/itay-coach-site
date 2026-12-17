@@ -3,7 +3,7 @@ import { buildItayPersonJsonLd } from "@/lib/public-schema";
 import type { Metadata } from "next";
 import { BrandPage } from "@/components/brand-page";
 const page = {
-  "title": "About Itay Foyerstein — Tech Leadership Coach",
+  "title": "About Itay Foyerstein — Technical Leadership Coaching",
   "heading": "I have worked inside the problems I now help leaders navigate.",
   "path": "/about",
   "sections": [

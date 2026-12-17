@@ -15,6 +15,8 @@ export const metadata: Metadata = {
     description: "אבחון מעשי של חוסר תיאום בין מוצר לפיתוח וניסוי הפיך אחד.",
     url: canonical,
     type: "article",
+    locale: "he_IL",
+    images: ["/og-default.png"],
   },
   robots: { index: true, follow: true },
 };
