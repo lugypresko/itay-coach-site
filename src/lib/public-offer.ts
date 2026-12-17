@@ -7,6 +7,7 @@ export function publicDescription(path: string, original: string): string {
   return PUBLIC_DESCRIPTION_OVERRIDES[path] ?? original;
 }
 export const languageAlternates = {
+  "x-default": "/problems/product-engineering-misalignment",
   en: "/problems/product-engineering-misalignment",
   he: "/he/problems/product-engineering-misalignment",
 };

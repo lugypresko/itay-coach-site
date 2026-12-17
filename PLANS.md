@@ -4970,3 +4970,8 @@ Acceptance: review 100 answers of 150–300 words, 3–5 points each, illustrati
 State: in_progress
 Owner: Codex
 Scope: restore profile, clarify diagnostic access, repair metadata and links. Owner authorized technical release after CI and rendered preview. Preserve privacy, publication decisions and offers.
+
+## EXP-002 metadata coverage follow-up
+State: in_progress
+Owner: Codex
+Verify six owner checks, complete existing OG image coverage and About metadata. Preserve page content. CI and preview required.
