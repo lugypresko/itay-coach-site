@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { HOME_TITLE } from "@/lib/public-offer";
-import { buildCoachingServiceJsonLd, buildItayPersonJsonLd } from "@/lib/public-schema";
+import { buildPushOrganizationJsonLd, buildCoachingServiceJsonLd, buildItayPersonJsonLd } from "@/lib/public-schema";
 import { HomeV3Selector } from "@/components/home-v3-selector";
 import { HomeV3TrackedLink } from "@/components/home-v3-tracked-link";
 import { ZivBaruchQuote } from "@/components/social-proof/ziv-baruch-quote";
@@ -33,7 +33,7 @@ export default function HomePage() {
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify([buildItayPersonJsonLd(), buildCoachingServiceJsonLd()]) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([buildItayPersonJsonLd(), buildCoachingServiceJsonLd(), buildPushOrganizationJsonLd()]) }}
       />
 
       <header className="home-header">
@@ -206,7 +206,7 @@ export default function HomePage() {
       </main>
 
       <footer className="home-footer">
-        <div className="w">The Push. Itay Foyerstein.</div>
+        <div className="w">The Push. <Link href="/entities/itay-foyerstein">Itay Foyerstein</Link>{" · "}<Link href="/pillars/tech-leadership-coaching">Technical leadership coaching</Link></div>
       </footer>
     </div>
   );

@@ -1,7 +1,8 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { BrandPage } from "@/components/brand-page";
 const page = {
-  "title": "Questions about working together",
+  "title": "Technical Leadership Coaching FAQ — Itay Foyerstein",
   "heading": "Questions about working together",
   "path": "/faq",
   "sections": [
@@ -27,7 +28,7 @@ const page = {
     },
     {
       "heading": "Do I need to provide contact details to receive a diagnosis?",
-      "body": "No. Contact is optional. If you choose to request a conversation, we ask for the details needed to respond."
+      "body": "You can see your first read without providing contact details. The full read requires your name and email."
     },
     {
       "heading": "Will this make my team independent?",
@@ -43,5 +44,5 @@ const page = {
     }
   ]
 };
-export const metadata: Metadata = {title:page.title,description:page.sections[0].body,alternates:{canonical:page.path},robots:{index:true,follow:true},openGraph:{title:page.title,description:page.sections[0].body,url:page.path,type:"website"}};
-export default function Page(){return <BrandPage page={page} faq/>}
+export const metadata: Metadata = {title:page.title,description:page.sections[0].body,alternates:{canonical:page.path},robots:{index:true,follow:true},openGraph:{title:page.title,description:page.sections[0].body,url:page.path,type:"website",images:["/og-default.png"],siteName:"The Push",locale:"en_US"}};
+export default function Page(){return <BrandPage page={page} faq><p><Link href="/entities/itay-foyerstein">Itay Foyerstein</Link>{" · "}<Link href="/pillars/tech-leadership-coaching">Technical leadership coaching</Link></p></BrandPage>}

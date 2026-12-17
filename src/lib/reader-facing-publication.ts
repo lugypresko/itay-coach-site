@@ -90,7 +90,9 @@ export function toReaderFacingPublicContentPage(page: PublicContentPageModel): R
     title: page.record.title,
     slug: page.record.slug,
     description,
-    content: page.record.content,
+    content: page.pathname === "/pillars/tech-leadership-coaching"
+      ? page.record.content.replaceAll("**", "").replace("5 questions, no email required", "no email needed for your first read. Your full read requires your name and email")
+      : page.record.content,
     primaryCta: publicContentCta(page),
     relatedLinks: page.relatedLinks.map((link) => ({
       label: link.anchorText,
