@@ -392,3 +392,7 @@ This file is the project’s single append-only decision record. New decisions a
 ## DEC-20261216-FCSO-02 — Review queue
 - Publish only issue 02 under the owner's series approval, conditional on CI and Preview. Distinguish first response from completion. Keep the Monday–Thursday timeline illustrative. Use fcso_02 for the diagnostic CTA.
 - Context: PLANS.md FCSO-02 and Task 105, PR #25, src/app/(site)/fast-code-slow-org/02/page.tsx and its Google Engineering Practices reference.
+
+## DEC-20261218-FCSO-03 — Accepted change cost
+- Preserve the owner's account of tracking agent work. All dollar values and minutes are illustrative. CTA uses fcso_03. Owner authorized issue 03 conditional on CI and Preview.
+- Context: PLANS.md FCSO-03, src/app/(site)/fast-code-slow-org/03/page.tsx, Anthropic Building effective agents and the supplied article 03 draft.

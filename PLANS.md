@@ -4977,6 +4977,6 @@ Owner: Codex
 Verify six owner checks, complete existing OG image coverage and About metadata. Preserve page content. CI and preview required.
 
 ## FCSO-03 — Cost of one accepted change
-State: in_progress
+State: review
 Owner: Codex
 Scope: only article 03, index and sitemap under the owner's publication approval. Use the supplied English draft, verify illustrative arithmetic and the Anthropic source, require CI and preview before release.
