@@ -4982,6 +4982,6 @@ Owner: Codex
 Scope: only article 03, index and sitemap under the owner's publication approval. Use the supplied English draft, verify illustrative arithmetic and the Anthropic source, require CI and preview before release.
 
 ## FCSO-04 — Senior engineering attention
-State: in_progress
+State: review
 Owner: Codex
 Scope: issue 04 only, index and sitemap. Owner-approved draft. Verify review context, historical METR scope, fcso_04, CI and rendered Preview before scoped release.

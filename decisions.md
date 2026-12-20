@@ -396,3 +396,7 @@ This file is the project’s single append-only decision record. New decisions a
 ## DEC-20261218-FCSO-03 — Accepted change cost
 - Preserve the owner's account of tracking agent work. All dollar values and minutes are illustrative. CTA uses fcso_03. Owner authorized issue 03 conditional on CI and Preview.
 - Context: PLANS.md FCSO-03, src/app/(site)/fast-code-slow-org/03/page.tsx, Anthropic Building effective agents and the supplied article 03 draft.
+
+## DEC-20261220-FCSO-04 — Senior engineering attention
+- Owner approved issue 04 subject to CI and Preview. Preserve the anonymized review observation. The three-team scenario is illustrative. METR's 19% result applies only to the historical sample and tools studied. Use fcso_04.
+- Context: PLANS.md FCSO-04, src/app/(site)/fast-code-slow-org/04/page.tsx, supplied draft 04, November 30–December 1 workflow review and https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/
