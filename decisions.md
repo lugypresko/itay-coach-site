@@ -400,3 +400,9 @@ This file is the project’s single append-only decision record. New decisions a
 ## DEC-20261220-FCSO-04 — Senior engineering attention
 - Owner approved issue 04 subject to CI and Preview. Preserve the anonymized review observation. The three-team scenario is illustrative. METR's 19% result applies only to the historical sample and tools studied. Use fcso_04.
 - Context: PLANS.md FCSO-04, src/app/(site)/fast-code-slow-org/04/page.tsx, supplied draft 04, November 30–December 1 workflow review and https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/
+
+
+## DEC-20261221-SEO — Initial HTML metadata integrity
+- Owner authorized technical fixes subject to CI and Preview. Disable streaming metadata so plain HTML clients receive metadata in the head; repair route-level social metadata for diagnostic, answers and legal pages; keep legal pages accessible with noindex, follow; include already-indexable contact in the fixed publication projection.
+- Context: PLANS.md EXP-002 metadata coverage follow-up; 21 December live checks, owner developer brief, Next.js 15 metadata documentation https://nextjs.org/docs/15/app/api-reference/functions/generate-metadata.
+- Preserve diagnostic behavior and existing publication gates. Do not redirect /player-trap before verifying its existing use. No commercial copy changes.

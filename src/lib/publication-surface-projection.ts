@@ -88,6 +88,7 @@ export const indexableFixedPathnames = new Set([
   "/about",
   "/the-push-methodology",
   "/faq",
+  "/contact",
   "/player-trap",
   "/artifacts/minimum-viable-decision-brief",
   "/he/problems/product-engineering-misalignment",

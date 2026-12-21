@@ -6,6 +6,8 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/privacy",
   },
+  robots: { index: false, follow: true },
+  openGraph: { title: "Privacy Policy", description: "Privacy Policy for The Push and Itay Foyerstein. Learn how we collect, use, and protect your personal information.", url: "/privacy", type: "website", siteName: "The Push", images: [{ url: "/og-default.png", width: 1200, height: 630 }] },
 };
 
 export default function PrivacyPage() {

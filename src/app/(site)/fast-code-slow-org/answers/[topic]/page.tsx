@@ -12,7 +12,10 @@ async function resolveTopic({params}:Props) {
 }
 export async function generateMetadata(props:Props) {
   const t = await resolveTopic(props);
-  return {title:t.title+" | Engineering leadership FAQ", description:t.prompt+" "+t.items[0].q+" Practical guidance by Itay Foyerstein.", alternates:{canonical:origin+base+"/"+t.slug}};
+  const title = t.title + " | Engineering leadership FAQ";
+  const description = t.prompt + " " + t.items[0].q + " Practical guidance by Itay Foyerstein.";
+  const url = origin + base + "/" + t.slug;
+  return { title, description, alternates: { canonical: url }, robots: { index: true, follow: true }, openGraph: { title, description, url, type: "website" as const, siteName: "The Push", images: [{ url: "/og-default.png", width: 1200, height: 630 }] } };
 }
 type Answer = (typeof topics)[number]["items"][number];
 function answerText(item: Answer) {

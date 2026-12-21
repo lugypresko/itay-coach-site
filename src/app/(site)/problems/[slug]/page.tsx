@@ -27,9 +27,11 @@ export async function generateMetadata({ params }: ProblemPageProps): Promise<Me
 
   const title = page.record.seoTitle.replace(/\s*\|\s*The Push\s*$/i, "");
 
+  const description = publicDescription(page.pathname, page.record.seoDescription);
   return {
     title,
-    description: publicDescription(page.pathname, page.record.seoDescription),
+    description,
+    openGraph: { title, description, url: page.canonicalUrl, type: "website", siteName: "The Push", images: [{ url: "/og-default.png", width: 1200, height: 630 }] },
     alternates: { canonical: page.canonicalUrl, ...(slug === "product-engineering-misalignment" ? {languages: languageAlternates} : {}) },
     robots: page.publicationDecision.indexable ? { index: true, follow: true } : { index: false, follow: false },
   };

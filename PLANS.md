@@ -4974,7 +4974,8 @@ Scope: restore profile, clarify diagnostic access, repair metadata and links. Ow
 ## EXP-002 metadata coverage follow-up
 State: in_progress
 Owner: Codex
-Verify six owner checks, complete existing OG image coverage and About metadata. Preserve page content. CI and preview required.
+Branch: fix/seo-raw-head-2026-12-21
+2026-12-21 owner-approved continuation: fix verified raw HTML metadata streaming, route-specific social metadata, legal robots and contact sitemap eligibility. Preserve diagnostic behavior, content and publication gates. CI and rendered Preview required before release. Deferred: player-trap redirect until acquisition and legacy diagnostic behavior are checked.
 
 ## FCSO-03 — Cost of one accepted change
 State: review

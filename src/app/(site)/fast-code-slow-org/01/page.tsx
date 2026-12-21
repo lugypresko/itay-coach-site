@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   description: "See how faster coding affects customer delivery dates and run a 20-minute roadmap review with your engineering team.",
   alternates: { canonical: "https://itayfoyerstein.com/fast-code-slow-org/01" },
   robots: { index: true, follow: true },
+  openGraph: { title: "Your developers are 30% faster. Why isn’t your roadmap?", description: "See how faster coding affects customer delivery dates and run a 20-minute roadmap review with your engineering team.", url: "https://itayfoyerstein.com/fast-code-slow-org/01", type: "article", siteName: "The Push", images: [{ url: "/og-default.png", width: 1200, height: 630 }] },
 };
 
 export default function Article() {

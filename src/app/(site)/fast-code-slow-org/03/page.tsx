@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   description: "Calculate the cost of an accepted AI change, including review and retries. Compare one task in 15 minutes.",
   alternates: { canonical: "https://itayfoyerstein.com/fast-code-slow-org/03" },
   robots: { index: true, follow: true },
+  openGraph: { title: "Your AI agent costs $1. Your engineer costs $150. Who’s doing the work?", description: "Calculate the cost of an accepted AI change, including review and retries. Compare one task in 15 minutes.", url: "https://itayfoyerstein.com/fast-code-slow-org/03", type: "article", siteName: "The Push", images: [{ url: "/og-default.png", width: 1200, height: 630 }] },
 };
 
 export default function Article() {
