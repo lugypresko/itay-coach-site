@@ -9,6 +9,7 @@ import {
 import { getPublicContentSectionSpec } from "../../src/lib/public-content";
 import { getProblemPageCatalogEntry } from "../../src/lib/problem-pages";
 import {
+  indexableFixedPathnames,
   buildProblemPageSurfaceEntry,
   buildPublicContentSurfaceEntry,
   buildPublicationSurfaceProjection,
@@ -33,6 +34,11 @@ function decision(pathname: string, status: "review" | "published") {
 }
 
 describe("shared publication surface projection", () => {
+  it("includes the approved contact route without advertising legal pages", () => {
+    expect(indexableFixedPathnames.has("/contact")).toBe(true);
+    expect(indexableFixedPathnames.has("/terms")).toBe(false);
+    expect(indexableFixedPathnames.has("/privacy")).toBe(false);
+  });
   it("uses one decision for page metadata, sitemap, and llms.txt eligibility", () => {
     const publishedPath = "/clusters/published-authority-surface";
     const reviewPath = "/clusters/review-authority-surface";

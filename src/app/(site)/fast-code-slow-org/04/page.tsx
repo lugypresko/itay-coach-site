@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   description: "Use a 20-minute one-on-one to identify recurring AI review requests, protect senior engineering time and keep critical decisions with a qualified owner.",
   alternates: { canonical: "https://itayfoyerstein.com/fast-code-slow-org/04" },
   robots: { index: true, follow: true },
+  openGraph: { title: "Your best engineer just became an AI babysitter.", description: "Use a 20-minute one-on-one to identify recurring AI review requests, protect senior engineering time and keep critical decisions with a qualified owner.", url: "https://itayfoyerstein.com/fast-code-slow-org/04", type: "article", siteName: "The Push", images: [{ url: "/og-default.png", width: 1200, height: 630 }] },
 };
 
 export default function Article() {

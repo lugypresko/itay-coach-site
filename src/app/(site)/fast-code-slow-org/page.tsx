@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   description: "Itay Foyerstein on AI, delivery, and the decisions that shape engineering work.",
   alternates: { canonical: "https://itayfoyerstein.com/fast-code-slow-org" },
   robots: { index: true, follow: true },
+  openGraph: { title: "Fast Code. Slow Org.", description: "Itay Foyerstein on AI, delivery, and the decisions that shape engineering work.", url: "https://itayfoyerstein.com/fast-code-slow-org", type: "website", siteName: "The Push", images: [{ url: "/og-default.png", width: 1200, height: 630 }] },
 };
 
 export default function Series() {

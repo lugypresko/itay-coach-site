@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   description: "Find out where pull requests wait. Use five merged changes and a 20-minute exercise to separate preparation, review and release delays.",
   alternates: { canonical: "https://itayfoyerstein.com/fast-code-slow-org/02" },
   robots: { index: true, follow: true },
+  openGraph: { title: "The fastest code in your company is waiting for review.", description: "Find out where pull requests wait. Use five merged changes and a 20-minute exercise to separate preparation, review and release delays.", url: "https://itayfoyerstein.com/fast-code-slow-org/02", type: "article", siteName: "The Push", images: [{ url: "/og-default.png", width: 1200, height: 630 }] },
 };
 
 export default function Article() {

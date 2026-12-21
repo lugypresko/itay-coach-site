@@ -16,6 +16,7 @@ export const metadata = {
   title: "Itay Foyerstein — Tech Leadership Coach",
   description: page.sections[0].body,
   alternates: { canonical: page.path },
+  robots: { index: true, follow: true },
   openGraph: { title: "Itay Foyerstein — Tech Leadership Coach", type: "profile", url: page.path, images: ["/itay-home-photo.jpg"] },
 };
 export default function Profile() {
