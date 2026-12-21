@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: "/diagnostic" },
   robots: { index: true, follow: true },
+  openGraph: { title, description, url: "/diagnostic", type: "website", siteName: "The Push", images: [{ url: "/og-default.png", width: 1200, height: 630, alt: "Itay Foyerstein - Technical Leadership Coaching" }] },
 };
 
 export const dynamic = "force-dynamic";

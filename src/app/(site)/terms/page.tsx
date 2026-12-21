@@ -6,6 +6,8 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/terms",
   },
+  robots: { index: false, follow: true },
+  openGraph: { title: "Terms of Use", description: "Terms of Use for The Push and Itay Foyerstein. Read our terms and conditions for using our website and services.", url: "/terms", type: "website", siteName: "The Push", images: [{ url: "/og-default.png", width: 1200, height: 630 }] },
 };
 
 export default function TermsPage() {

@@ -6,6 +6,8 @@ export const metadata = {
   title: "AI and engineering leadership FAQ | 100 practical answers",
   description: "Questions for CTOs, product leaders and CEOs about AI costs, delivery, team ownership and board reporting. Practical answers by Itay Foyerstein.",
   alternates: { canonical: origin + base },
+  robots: { index: true, follow: true },
+  openGraph: { title: "AI and engineering leadership FAQ | 100 practical answers", description: "Questions for CTOs, product leaders and CEOs about AI costs, delivery, team ownership and board reporting. Practical answers by Itay Foyerstein.", url: origin + base, type: "website", siteName: "The Push", images: [{ url: "/og-default.png", width: 1200, height: 630 }] },
 };
 
 export default function Answers() {
