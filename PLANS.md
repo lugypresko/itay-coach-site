@@ -4997,7 +4997,7 @@ Owner approved Definition of Done 2026-12-22: preserve Player Trap, add problems
 
 
 ## FCSO-05 — More commits. Same business results.
-State: in_progress
+State: review
 Owner: Codex
 Branch: codex/fast-code-slow-org-05
 Scope: owner-approved article 05, series index, publication projection and decision record. Check PostHog, production lead aggregates, SPACE, CTA, CI, Preview and live before closing.

@@ -411,3 +411,8 @@ This file is the project’s single append-only decision record. New decisions a
 ## DEC-20261222-DOD — Discovery and approved offer
 - Owner approved site Definition of Done, including visible total engagement price ILS 4,500–7,200 before VAT and ILS 5,310–8,496 inclusive, six private 60-minute sessions over 12 weeks. Use a single approved copy source and Offer price specifications only on pages showing price. Keep existing stable graph identifiers and connect service to organization. Preserve all diagnostic behavior and publication gates.
 - Context: PLANS.md EXP-002 site Definition of Done; owner site-definition-of-done-2026-12-21.md; PR #41. Publish problems hub and redirect glossary to FAQ; preserve /player-trap as a separate diagnostic. Link to series, questions, entities, problems, and coaching from visible navigation. Dates for changed pages reflect this revision; historical source date audit remains open.
+
+## 2026-12-22 — Fast Code. Slow Org. 05
+- Context: PLANS.md FCSO-05, PRs #25, #26 and #32, owner-approved Fast-Code-Slow-Org-02-06.md section 05. Owner authorized scoped publication after checks.
+- Help engineering leaders answer “How can I connect engineering activity to customer outcomes?” Link Itay’s field note from the series, include it in the sitemap, and route readers to the leadership diagnostic with article_id=fcso_05.
+- Verified aggregate PostHog weeks starting Nov 30 and Dec 7 (Israel time) and production diagnostic lead counts. Distinguish the weekly review’s classification from the single explicit internal flag. SPACE supports multidimensional productivity only. The connection example is hypothetical.

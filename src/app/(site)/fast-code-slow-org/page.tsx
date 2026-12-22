@@ -16,6 +16,10 @@ export default function Series() {
       <h1 style={{ fontSize: "clamp(40px, 6vw, 72px)", lineHeight: 1.05, margin: "1rem 0" }}>Fast Code. Slow Org.</h1>
       <p>Field notes for leaders bringing AI into engineering teams.</p>
       <h2 style={{ fontSize: 28, marginTop: 48, lineHeight: 1.25 }}>
+        <Link href="/fast-code-slow-org/05">05 · More commits. Same business results.</Link>
+      </h2>
+      <p>Trace five production changes to one customer outcome in a 25-minute review.</p>
+      <h2 style={{ fontSize: 28, marginTop: 48, lineHeight: 1.25 }}>
         <Link href="/fast-code-slow-org/04">04 · Your best engineer just became an AI babysitter.</Link>
       </h2>
       <p>Use your next one-on-one to find which AI review requests need a senior engineer’s judgment.</p>
