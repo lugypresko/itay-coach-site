@@ -206,7 +206,7 @@ export default function HomePage() {
       </main>
 
       <footer className="home-footer">
-        <div className="w">The Push. <Link href="/entities/itay-foyerstein">Itay Foyerstein</Link>{" · "}<Link href="/pillars/tech-leadership-coaching">Technical leadership coaching</Link></div>
+        <div className="w">The Push. <Link href="/entities/itay-foyerstein">Itay Foyerstein</Link>{" · "}<Link href="/pillars/tech-leadership-coaching">Technical leadership coaching</Link>{" · "}<Link href="/entities/the-push">The Push engagement</Link>{" · "}<Link href="/problems">Leadership problems</Link>{" · "}<Link href="/fast-code-slow-org">Fast Code. Slow Org.</Link>{" · "}<Link href="/fast-code-slow-org/answers">Engineering leadership questions</Link>{" · "}<Link href="/the-push-methodology">Method</Link>{" · "}<Link href="/faq">FAQ</Link>{" · "}<Link href="/contact">Contact</Link></div>
       </footer>
     </div>
   );

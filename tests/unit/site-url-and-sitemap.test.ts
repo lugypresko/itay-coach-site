@@ -57,7 +57,8 @@ describe("robots and sitemap", () => {
     expect(sitemapUrls.every((url) => url.startsWith("https://itayfoyerstein.com"))).toBe(true);
     expect(sitemapUrls.some((url) => url.includes("localhost"))).toBe(false);
     expect(robotsConfig.sitemap?.includes("localhost")).toBe(false);
-    expect(sitemapEntries.every((entry) => entry.lastModified instanceof Date)).toBe(true);
+    expect(sitemapEntries.every((entry) => typeof entry.lastModified === "string" && /^\d{4}-\d{2}-\d{2}$/.test(entry.lastModified) && Number.isFinite(Date.parse(entry.lastModified)))).toBe(true);
+    expect(sitemapEntries.find((entry) => new URL(entry.url).pathname === "/problems")?.lastModified).toBe("2026-12-22");
     expect(new Set(sitemapEntries.map((entry) => String(entry.lastModified))).size).toBeGreaterThan(1);
 
     expect(sitemapPathnames).toEqual(expect.arrayContaining(getPublicAuthoritySitemapPathnames()));

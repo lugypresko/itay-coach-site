@@ -13,7 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     return [{
       url: new URL(pathname, origin).toString(),
-      lastModified: entry.lastModified,
+      lastModified: entry.lastModified.toISOString().slice(0, 10),
     }];
   });
 }

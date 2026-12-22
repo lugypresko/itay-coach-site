@@ -406,3 +406,8 @@ This file is the project’s single append-only decision record. New decisions a
 - Owner authorized technical fixes subject to CI and Preview. Disable streaming metadata so plain HTML clients receive metadata in the head; repair route-level social metadata for diagnostic, answers and legal pages; keep legal pages accessible with noindex, follow; include already-indexable contact in the fixed publication projection.
 - Context: PLANS.md EXP-002 metadata coverage follow-up; 21 December live checks, owner developer brief, Next.js 15 metadata documentation https://nextjs.org/docs/15/app/api-reference/functions/generate-metadata.
 - Preserve diagnostic behavior and existing publication gates. Do not redirect /player-trap before verifying its existing use. No commercial copy changes.
+
+
+## DEC-20261222-DOD — Discovery and approved offer
+- Owner approved site Definition of Done, including visible total engagement price ILS 4,500–7,200 before VAT and ILS 5,310–8,496 inclusive, six private 60-minute sessions over 12 weeks. Use a single approved copy source and Offer price specifications only on pages showing price. Keep existing stable graph identifiers and connect service to organization. Preserve all diagnostic behavior and publication gates.
+- Context: PLANS.md EXP-002 site Definition of Done; owner site-definition-of-done-2026-12-21.md; PR #41. Publish problems hub and redirect glossary to FAQ; preserve /player-trap as a separate diagnostic. Link to series, questions, entities, problems, and coaching from visible navigation. Dates for changed pages reflect this revision; historical source date audit remains open.

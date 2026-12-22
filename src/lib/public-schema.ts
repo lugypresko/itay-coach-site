@@ -1,5 +1,6 @@
 import type { PublicContentPageModel } from "./public-content";
 import { stripMarkdownLinks } from "./markdown-links";
+import { COACHING_PRICE } from "./public-offer";
 
 const ITAY_LINKEDIN = "https://www.linkedin.com/in/itayfoyerstein/";
 
@@ -77,8 +78,10 @@ function buildArticleJsonLd(page: PublicContentPageModel) {
     author: {
       "@type": "Person",
       name: page.record.author,
+      ...(page.record.author === "Itay Foyerstein" ? { "@id": "https://itayfoyerstein.com/#itay" } : {}),
       sameAs: [ITAY_LINKEDIN],
     },
+    publisher: { "@id": "https://itayfoyerstein.com/entities/the-push#organization" },
     datePublished: page.record.publishedAt,
     dateModified: page.record.lastReviewedAt ?? page.record.publishedAt,
     mainEntityOfPage: page.canonicalUrl,
@@ -158,7 +161,7 @@ export function buildPageJsonLd(page: PublicContentPageModel) {
   return pieces;
 }
 
-export function buildCoachingServiceJsonLd() {
+export function buildCoachingServiceJsonLd(includeOffer = false) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -166,9 +169,11 @@ export function buildCoachingServiceJsonLd() {
     name: "Technical leadership coaching",
     serviceType: "1:1 technical leadership coaching",
     availableChannel: { "@type": "ServiceChannel", availableLanguage: ["English", "Hebrew"] },
-    description: "12 weeks, 6 private 1:1 sessions, focused on one real leadership problem.",
-    provider: { "@id": "https://itayfoyerstein.com/#itay" },
-    url: "https://itayfoyerstein.com/",
+    description: "12 weeks, six private 60-minute 1:1 sessions, focused on one real leadership problem.",
+    provider: { "@id": "https://itayfoyerstein.com/entities/the-push#organization" },
+    audience: { "@type": "Audience", audienceType: "Engineering Managers, Group Managers, Directors and technical leaders" },
+    url: "https://itayfoyerstein.com/pillars/tech-leadership-coaching",
+    ...(includeOffer ? { offers: { "@type": "Offer", "@id": "https://itayfoyerstein.com/#coaching-offer", priceCurrency: COACHING_PRICE.currency, description: COACHING_PRICE.text, url: "https://itayfoyerstein.com/faq", priceSpecification: [ { "@type": "PriceSpecification", priceCurrency: COACHING_PRICE.currency, minPrice: COACHING_PRICE.minExVat, maxPrice: COACHING_PRICE.maxExVat, valueAddedTaxIncluded: false }, { "@type": "PriceSpecification", priceCurrency: COACHING_PRICE.currency, minPrice: COACHING_PRICE.minIncVat, maxPrice: COACHING_PRICE.maxIncVat, valueAddedTaxIncluded: true } ] } } : {}),
   };
 }
 
@@ -180,6 +185,6 @@ export function buildPushOrganizationJsonLd() {
     name: "The Push",
     url: "https://itayfoyerstein.com/entities/the-push",
     member: { "@id": "https://itayfoyerstein.com/#itay" },
-    makesOffer: { "@type": "Offer", itemOffered: { "@id": "https://itayfoyerstein.com/#coaching" } },
+    founder: { "@id": "https://itayfoyerstein.com/#itay" },
   };
 }
