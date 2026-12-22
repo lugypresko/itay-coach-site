@@ -4972,9 +4972,10 @@ Owner: Codex
 Scope: restore profile, clarify diagnostic access, repair metadata and links. Owner authorized technical release after CI and rendered preview. Preserve privacy, publication decisions and offers.
 
 ## EXP-002 metadata coverage follow-up
-State: in_progress
+State: completed
 Owner: Codex
 Branch: fix/seo-raw-head-2026-12-21
+PR #41 merged and production verified 2026-12-21 (34/34 sitemap URLs).
 2026-12-21 owner-approved continuation: fix verified raw HTML metadata streaming, route-specific social metadata, legal robots and contact sitemap eligibility. Preserve diagnostic behavior, content and publication gates. CI and rendered Preview required before release. Deferred: player-trap redirect until acquisition and legacy diagnostic behavior are checked.
 
 ## FCSO-03 — Cost of one accepted change
@@ -4986,3 +4987,10 @@ Scope: only article 03, index and sitemap under the owner's publication approval
 State: review
 Owner: Codex
 Scope: issue 04 only, index and sitemap. Owner-approved draft. Verify review context, historical METR scope, fcso_04, CI and rendered Preview before scoped release.
+
+
+## EXP-002 site Definition of Done — discovery and offer
+State: in_progress
+Owner: Codex
+Branch: fix/site-dod-navigation-offer-2026-12-22
+Owner approved Definition of Done 2026-12-22: preserve Player Trap, add problems index and accessible navigation, redirect glossary, publish approved engagement price, align schema with visible content and verify CI, Preview, live. No invented claims, no changes to diagnostic runtime or privacy. Google indexing and AI recommendation remain external outcomes requiring evidence.
