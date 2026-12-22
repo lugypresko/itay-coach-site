@@ -36,6 +36,8 @@ function decision(pathname: string, status: "review" | "published") {
 describe("shared publication surface projection", () => {
   it("includes the approved contact route without advertising legal pages", () => {
     expect(indexableFixedPathnames.has("/contact")).toBe(true);
+    expect(indexableFixedPathnames.has("/problems")).toBe(true);
+    expect(indexableFixedPathnames.has("/glossary")).toBe(false);
     expect(indexableFixedPathnames.has("/terms")).toBe(false);
     expect(indexableFixedPathnames.has("/privacy")).toBe(false);
   });

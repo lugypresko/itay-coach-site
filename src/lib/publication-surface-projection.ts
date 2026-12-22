@@ -56,6 +56,8 @@ const answerPaths = ["", "/ai-roi", "/delivery", "/ownership", "/agents", "/prod
 const revisedRoutes = new Set(["/", "/about", "/the-push-methodology", "/he/problems/product-engineering-misalignment", "/pillars/tech-leadership-coaching", "/problems/cto-becomes-the-bottleneck", "/problems/product-engineering-misalignment"]);
 const revisionDate = new Date("2026-10-22T00:00:00.000Z");
 function reviewedDate(pathname: string, source?: Date) {
+  const revisedOn = new Date("2026-12-22T00:00:00Z");
+  if (["/", "/faq", "/entities/the-push", "/problems", "/player-trap"].includes(pathname)) return source && source > revisedOn ? source : revisedOn;
   if (pathname === "/fast-code-slow-org" || pathname === "/fast-code-slow-org/04") return new Date("2026-12-20T00:00:00Z");
   if (pathname === "/fast-code-slow-org/03") return new Date("2026-12-18T00:00:00Z");
   if (pathname === "/fast-code-slow-org/02" || answerPaths.includes(pathname)) return new Date("2026-12-16T00:00:00Z");
@@ -89,6 +91,7 @@ export const indexableFixedPathnames = new Set([
   "/the-push-methodology",
   "/faq",
   "/contact",
+  "/problems",
   "/player-trap",
   "/artifacts/minimum-viable-decision-brief",
   "/he/problems/product-engineering-misalignment",
@@ -111,6 +114,7 @@ export const fixedPublicationSurfaceRoutes: FixedPublicationSurfaceRoute[] = [
   "/the-push-methodology",
   "/faq",
   "/contact",
+  "/problems",
   "/cto-coach",
   "/leadership-coach-for-engineering-managers",
   "/leadership-coaching-for-tech-leaders",
@@ -128,7 +132,6 @@ export const fixedPublicationSurfaceRoutes: FixedPublicationSurfaceRoute[] = [
   "/frameworks",
   "/case-studies",
   "/faqs",
-  "/glossary",
   "/player-trap",
   "/artifacts/minimum-viable-decision-brief",
   "/he/problems/product-engineering-misalignment",

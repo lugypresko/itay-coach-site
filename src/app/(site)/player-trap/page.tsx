@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PushConversation } from "@/components/push-conversation";
 import { getSiteUrl } from "@/lib/site-url";
 
-const title = "Leadership Diagnostic";
+const title = "The Player Trap Diagnostic";
 const description = "Bring one real leadership situation. Examine the pattern and choose one small move to try.";
 const canonical = "/player-trap";
 

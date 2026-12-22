@@ -68,6 +68,9 @@ export function SiteDocument({ children, lang = "en" }: SiteLayoutProps) {
             <p>&copy; 2026 The Push. All rights reserved.</p>
             <nav className="site-footer-nav" aria-label="Footer">
               <a href="https://www.linkedin.com/in/itayfoyerstein/" target="_blank" rel="noreferrer">LinkedIn</a>
+              <Link href="/pillars/tech-leadership-coaching">Coaching</Link>
+              <Link href="/problems">Leadership problems</Link>
+              <Link href="/fast-code-slow-org">Fast Code. Slow Org.</Link>
               <Link href="/privacy">Privacy Policy</Link>
               <Link href="/terms">Terms of Use</Link>
             </nav>
