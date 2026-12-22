@@ -4994,3 +4994,10 @@ State: in_progress
 Owner: Codex
 Branch: fix/site-dod-navigation-offer-2026-12-22
 Owner approved Definition of Done 2026-12-22: preserve Player Trap, add problems index and accessible navigation, redirect glossary, publish approved engagement price, align schema with visible content and verify CI, Preview, live. No invented claims, no changes to diagnostic runtime or privacy. Google indexing and AI recommendation remain external outcomes requiring evidence.
+
+
+## FCSO-05 — More commits. Same business results.
+State: review
+Owner: Codex
+Branch: codex/fast-code-slow-org-05
+Scope: owner-approved article 05, series index, publication projection and decision record. Check PostHog, production lead aggregates, SPACE, CTA, CI, Preview and live before closing.
