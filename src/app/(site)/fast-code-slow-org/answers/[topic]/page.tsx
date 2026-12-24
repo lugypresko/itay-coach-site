@@ -60,7 +60,10 @@ export default async function Topic(props:Props) {
       <Link href={"/diagnostic?article_id=fcso_faq_"+t.slug}>Start the leadership diagnostic →</Link>
     </aside>
     <p>Further reading for this topic · <a href={t.source}>{t.label}</a></p>
-    <p>Field note · <Link href="/fast-code-slow-org/01">Why a faster team can still miss the roadmap</Link></p>
+    {t.slug === "cost" ? <>
+      <p>Field note · <Link href="/fast-code-slow-org/03">Calculate the cost of one accepted change</Link></p>
+      <p>Experiment evidence · <a href="https://github.com/lugypresko/codefactory/blob/main/evidence/lc0-final/SUMMARY.md">Code Factory LC-0 results and limitations</a>. A controlled toy-repository experiment, not a production cost benchmark.</p>
+    </> : <p>Field note · <Link href="/fast-code-slow-org/01">Why a faster team can still miss the roadmap</Link></p>}
     <p><Link href={base+"/"+next.slug}>Next topic · {next.title} →</Link></p>
   </main>;
 }
