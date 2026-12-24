@@ -5001,3 +5001,18 @@ State: review
 Owner: Codex
 Branch: codex/fast-code-slow-org-05
 Scope: owner-approved article 05, series index, publication projection and decision record. Check PostHog, production lead aggregates, SPACE, CTA, CI, Preview and live before closing.
+
+
+## EXP-002 cost answer evidence and internal link repair — 2026-12-24
+State: `review`
+Owner: Content & SEO Agent
+Lane: cost FAQ and article 03; isolated branch seo/cost-evidence-links-2026-12-24
+Goal: Strengthen the evidence trail for “How much does an accepted AI task really cost?” and help engineering leaders reach the leadership diagnostic. Entity: Itay Foyerstein / The Push.
+Scope: Link the existing cost FAQ and field note 03 to each other and cite the public Code Factory LC-0 experiment as a bounded illustration rather than a production benchmark. Preserve the 100 FAQ answers, existing source references and diagnostic CTAs. No publishing or scope expansion.
+Evidence: Existing published cost FAQ and article 03, public codefactory pull/4 and evidence/lc0-final/SUMMARY.md; no new cost or performance claims.
+Files expected: PLANS.md, src/app/(site)/fast-code-slow-org/03/page.tsx, src/app/(site)/fast-code-slow-org/answers/[topic]/page.tsx.
+Data contracts affected: None. Agent permissions affected: None.
+Validation: Verify both target URLs and GitHub evidence; inspect links and qualifiers; require Typecheck, Lint, Test, Build and rendered preview before publication.
+Acceptance: Cost FAQ links to article 03 and clearly labeled toy experiment; article 03 links to cost FAQ and the same experiment. Other topics and CTA attribution unchanged. No publishing until human approval.
+
+Verification notes: Live cost FAQ and article 03 verified 2026-12-24; public LC-0 evidence checked in GitHub. Branch source re-fetched and matched the proposed changes; compare against main showed only the expected three files. CI and rendered preview pending. No deployment.

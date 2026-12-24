@@ -41,6 +41,8 @@ export default function Article() {
       <h2>Try this in 15 minutes</h2>
       <p>Pick one repeatable task. Find a recent manual example and an agent-assisted one with comparable scope. Estimate the human minutes for both, including review. Add the cost of every attempt, including abandoned attempts. Mark anything you had to guess.</p>
       <p>Then ask the engineer where they would spend the time saved. If the answer is “checking the next agent,” you’ve found the next line to add to the budget.</p>
+      <p>Related reading: <Link href="/fast-code-slow-org/answers/cost">Cost per accepted task, including review and retries</Link>.</p>
+      <p>Experiment evidence: <a href="https://github.com/lugypresko/codefactory/blob/main/evidence/lc0-final/SUMMARY.md">Code Factory LC-0 results and limitations</a>. A controlled toy-repository experiment, not a production cost benchmark.</p>
       <aside><strong>Which part of the work still requires your most expensive person?</strong><br />Use one recent task in the <Link href="/diagnostic?article_id=fcso_03">leadership diagnostic</Link>.</aside>
       <div className="author-line">Itay Foyerstein / The Push</div>
     </article>
