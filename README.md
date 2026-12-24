@@ -1,46 +1,20 @@
-# Fast Code. Slow Organization. — AI-Native Growth & Authority Platform
+# Fast Code. Slow Organization. — Expertise is hard to find when buyers ask AI
 
-**Engineering can ship faster than an organization can change. This project explores how to turn technical expertise into discoverable knowledge, trusted decisions, and qualified business conversations.**
+### 1. The problem, in one sentence
+A technology leader can have deep, relevant expertise—and still never appear when a potential client asks an AI assistant whom to trust.
 
-The public-facing site for [Itay Foyerstein](https://itayfoyerstein.com/) combines a content-management platform with an experimental AI-assisted authority workflow. The objective is **qualified conversations with technology leaders**, not publishing volume for its own sake.
+### 2. What I built
+I built my own website and a structured publishing workflow around my experience and methodology.
+The system connects articles and claims to consistent information about who I am and what I do.
+AI can assist with drafts and checks, but a person approves publication.
 
-## What the system is designed to do
+### 3. What works today
+**Active personal website and evolving product experiment:** [itayfoyerstein.com](https://itayfoyerstein.com/). The repository contains the web application, CMS, structured content conventions, agent rules and automated checks. The [product goal](PRODUCT_GOAL.md) defines success as **qualified conversations and AI recommendation visibility**, not content volume. A measurable uplift in recommendations, leads or revenue has **not** been established by these repository files. [Technical setup and evidence](docs/TECHNICAL_README.md).
 
-- **Represent expertise as structured information:** canonical person, methodology, topical entities, and machine-readable pages.
-- **Link evidence to claims:** make source grounding, entity consistency, and editorial context part of the workflow.
-- **Assist rather than auto-publish:** agents can research, draft, evaluate, and recommend; publication is reserved for human approval.
-- **Make quality measurable:** tests, evaluation contracts, release checklists, and diagnosis reports.
-- **Connect content to a business outcome:** surface relevant expertise and help technology leaders reach a meaningful next conversation.
+### 4. What I learned
+Publishing more pages is an activity, not a business result. The architecture needed to connect each piece of content to a consistent expert identity, credible claims and a path to conversation. Whether that improves discovery needs measurement outside the codebase.
 
-## Technology and operating model
+### 5. Who this matters to—and what comes next
+**CTO / founder:** a hands-on example of connecting AI-assisted delivery to business goals and human review. **Recruiter:** an end-to-end product and operating model. **Potential client:** a direct way to assess my thinking about engineering execution.
 
-- **Application:** Next.js, TypeScript, Payload CMS.
-- **Data and integrations:** database-backed content, email and deployment integrations configured through environment variables.
-- **Governance:** source-grounded claims, approved human insights, editorial review, agent permission boundaries.
-- **Evidence:** [architecture](ARCHITECTURE.md), [product goal](PRODUCT_GOAL.md), [agent rules](AGENTS.md), [evaluation approach](EVALS.md), [security rules](SECURITY_RULES.md), [tests](tests).
-
-## Human-in-the-loop by design
-
-AI-generated content is a **draft**, not an automatically authorized publication. The documented architecture requires approval, clear provenance, and checks against invented credentials, clients, or results.
-
-## Run locally
-
-Use the project's existing scripts and environment template:
-
-```bash
-npm install
-cp .env.example .env
-npm run dev
-```
-
-Configure only the providers required by your environment; never commit secrets. Consult [package.json](package.json) and the project documentation for setup and test commands.
-
-## Maturity and evidence
-
-This is an evolving personal product and engineering case study. The presence of architecture documents, tests, or CI does **not** establish a measured uplift in leads, AI citations, or revenue. Any outcome claims should be supported by analytics and attributable experiments.
-
-## Why this project belongs in a technology leadership portfolio
-
-It connects **product strategy, agent-assisted delivery, AI governance, technical implementation, publishing control, and measurement** within one business-facing system.
-
-Website: [itayfoyerstein.com](https://itayfoyerstein.com/)
+**Next step:** measure AI referrals, relevant conversations and conversion by source; use those results to decide which content and product experiments deserve investment.
