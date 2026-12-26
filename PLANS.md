@@ -5001,3 +5001,9 @@ State: review
 Owner: Codex
 Branch: codex/fast-code-slow-org-05
 Scope: owner-approved article 05, series index, publication projection and decision record. Check PostHog, production lead aggregates, SPACE, CTA, CI, Preview and live before closing.
+
+## FCSO-06 — AI didn’t fix your release process. It exposed it.
+State: in_progress
+Owner: Codex
+Branch: codex/fast-code-slow-org-06
+Scope: original article 06 only, series listing, sitemap and decision record. Verify the release map against PR #25 and Vercel history, DORA, article attribution, CI, Preview and production.
