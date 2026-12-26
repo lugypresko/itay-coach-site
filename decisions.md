@@ -416,3 +416,7 @@ This file is the project’s single append-only decision record. New decisions a
 - Context: PLANS.md FCSO-05, PRs #25, #26 and #32, owner-approved Fast-Code-Slow-Org-02-06.md section 05. Owner authorized scoped publication after checks.
 - Help engineering leaders answer “How can I connect engineering activity to customer outcomes?” Link Itay’s field note from the series, include it in the sitemap, and route readers to the leadership diagnostic with article_id=fcso_05.
 - Verified aggregate PostHog weeks starting Nov 30 and Dec 7 (Israel time) and production diagnostic lead counts. Distinguish the weekly review’s classification from the single explicit internal flag. SPACE supports multidimensional productivity only. The connection example is hypothetical.
+
+## 2026-12-26 — Fast Code. Slow Org. 06
+- Context: PLANS.md FCSO-06 and Task 105, owner-supplied Fast-Code-Slow-Org-02-06.md section 06, PR #25 and article 01 template. Vercel records for revision 7e9a8f1 show separate Preview and Production deployments on December 1. DORA: https://dora.dev/guides/value-stream-management/.
+- Publish only the approved release map after CI and rendered Preview. Help engineering leaders verify what customers received. Keep indexing eligibility separate from search results. Include the series link, sitemap and existing fcso_06 attribution. No changes to measurement or release controls.
