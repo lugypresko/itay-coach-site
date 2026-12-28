@@ -5007,3 +5007,9 @@ State: review
 Owner: Codex
 Branch: codex/fast-code-slow-org-06
 Scope: original article 06 only, series listing, sitemap and decision record. Verify the release map against PR #25 and Vercel history, DORA, article attribution, CI, Preview and production.
+
+## FCSO-07 — All tests passed. So why don’t you trust the agent?
+State: in_progress
+Owner: Codex
+Branch: codex/fast-code-slow-org-07
+Scope: approved article 07, series index, publication projection and decision log. Verify Code Factory C2 against the task, recorded results and rescore. Require CI, rendered Preview and live verification.
