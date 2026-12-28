@@ -420,3 +420,8 @@ This file is the project’s single append-only decision record. New decisions a
 ## 2026-12-26 — Fast Code. Slow Org. 06
 - Context: PLANS.md FCSO-06 and Task 105, owner-supplied Fast-Code-Slow-Org-02-06.md section 06, PR #25 and article 01 template. Vercel records for revision 7e9a8f1 show separate Preview and Production deployments on December 1. DORA: https://dora.dev/guides/value-stream-management/.
 - Publish only the approved release map after CI and rendered Preview. Help engineering leaders verify what customers received. Keep indexing eligibility separate from search results. Include the series link, sitemap and existing fcso_06 attribution. No changes to measurement or release controls.
+
+## 2026-12-28 — Fast Code. Slow Org. 07
+- Context: PLANS.md FCSO-07, approved series template PR #32, and https://github.com/lugypresko/codefactory/blob/256da846fcbd8a467350ca73c070ea0631541d8d/evidence/lc0-final/SUMMARY.md with the corresponding task and v1.5 C2 report.
+- Help CTOs decide when to accept AI-assisted changes. Keep the sandbox scope explicit. C2 passed 9 feature and 5 regression checks twice. Original delivery PASS became ESCALATE on offline re-evaluation. Overall FAIL remained unchanged. No customer or production claims.
+- Owner approved scoped release after CI and Preview. Link the article from the series, include it in the sitemap and retain the diagnostic CTA with fcso_07.
