@@ -5016,10 +5016,12 @@ Scope: approved article 07, series index, publication projection and decision lo
 
 
 ## EXP-002 — Privacy-safe browser acquisition attribution (2026-12-30)
-State: `in_progress`
+State: `review`
 Owner: Codex
 Lane: browser-analytics-attribution
 Branch: fix/exp-002-safe-pageview-utm-2026-12-30
 Goal: restore campaign attribution for pageviews without exposing full URLs, referrers, identity, return tokens, or diagnostic data. Mark owner/internal browser visits in the existing pageview event, without dropping them. The observed live sanitiser removes all UTM fields; 226 Web Analytics visitors had no identified UTM over Nov 30–Dec 29, and an internal diagnostic session had tagged steps but an earlier untagged start. No claim that links lacked tagging.
 Scope: existing PostHog pageview snippet, a focused privacy regression test and decision log. Only the four approved campaign-token keys from the current landing URL, using the existing token format. Keep existing diagnostic first-touch contract, memory-only SDK, disabled recording/autocapture, server HMAC, no query/fragment or raw referrer capture. No new infrastructure, external outreach, env changes, merges or production release without approval.
 Verification: failing-first tests of the actual browser before_send callback; safe valid campaign tokens, malicious/invalid token rejection, path-only URL, internal flag from URL/cookie/storage, non-pageview rejection, no arbitrary query or raw referrer. CI and rendered Preview review; a new approved internal tagged diagnostic after release must independently arrive in PostHog with expected start/completion and exclusion. Historical attribution cannot be recovered from stripped URL fields.
+
+Verification: original callback failed the UTM assertion; 17 focused local Node assertions passed against the exact proposed callback; committed Vitest regression covers privacy and current landing token handling. Full GitHub CI, Preview and live verification pending. No production change.
