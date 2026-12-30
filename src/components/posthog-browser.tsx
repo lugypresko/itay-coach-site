@@ -8,8 +8,9 @@ import Script from "next/script";
  * The HMAC identity secret is never passed to the browser.
  *
  * Privacy: only pageviews; no autocapture, form capture or recordings.
- * URL query strings (including diagnostic return tokens) and referrers are
- * removed before an event leaves the browser. Diagnostic funnel events
+ * URL query strings (including diagnostic return tokens) and raw referrers are
+ * removed before an event leaves the browser. Only four validated campaign
+ * tokens and the internal flag are restored. Diagnostic funnel events
  * continue to be emitted independently by the server.
  */
 export function PostHogBrowser() {
@@ -33,11 +34,28 @@ posthog.init(${JSON.stringify(token)},{
   before_send:function(event){
     if(!event||event.event!=="$pageview")return null;
     var props=event.properties||{};
+    // Strip the SDK's unsanitized acquisition properties before restoring only
+    // the same four campaign tokens allowed by the diagnostic attribution contract.
     Object.keys(props).forEach(function(k){
-      if(/url|referrer|search|query|utm_|gclid|fbclid|pathname|title|element|text/i.test(k))delete props[k];
+      if(/url|referrer|search|query|utm_|gclid|fbclid|pathname|title|element|text/i.test(k)||k==="$set"||k==="$set_once"||k==="internal")delete props[k];
     });
     props.$current_url=window.location.origin+window.location.pathname;
     props.$pathname=window.location.pathname;
+    var params=new URLSearchParams(window.location.search);
+    ["utm_source","utm_medium","utm_campaign","utm_content"].forEach(function(k){
+      var value=params.get(k);
+      if(value!==null){
+        value=value.trim();
+        if(/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(value))props[k]=value;
+      }
+    });
+    // Do not turn a previous first-touch from sessionStorage into a new web
+    // acquisition. Diagnostic API attribution remains a separate contract.
+    var internal=params.get("internal")==="1";
+    try{internal=internal||window.localStorage.getItem("push_internal")==="1";}catch{}
+    try{internal=internal||document.cookie.split(";").some(function(part){return part.trim()==="push_internal=1";});}catch{}
+    if(internal)props.internal=true;
+    event.properties=props;
     return event;
   }
 });`;
