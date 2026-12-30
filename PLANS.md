@@ -5027,7 +5027,7 @@ Verification: failing-first tests of the actual browser before_send callback; sa
 Verification: original callback failed the UTM assertion; 17 focused local Node assertions passed against the exact proposed callback; committed Vitest regression covers privacy and current landing token handling. Full GitHub CI, Preview and live verification pending. No production change.
 
 ## FCSO-08 — Who owns a decision made by an AI agent?
-State: in_progress
+State: review
 Owner: Codex
 Branch: codex/fast-code-slow-org-08
 Scope: approved article 08 only, series index, sitemap projection and decision record. Verify Code Factory A–C rescoring, existing diagnostic attribution, CI, rendered Preview and production.
