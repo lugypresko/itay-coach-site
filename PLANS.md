@@ -5025,3 +5025,9 @@ Scope: existing PostHog pageview snippet, a focused privacy regression test and 
 Verification: failing-first tests of the actual browser before_send callback; safe valid campaign tokens, malicious/invalid token rejection, path-only URL, internal flag from URL/cookie/storage, non-pageview rejection, no arbitrary query or raw referrer. CI and rendered Preview review; a new approved internal tagged diagnostic after release must independently arrive in PostHog with expected start/completion and exclusion. Historical attribution cannot be recovered from stripped URL fields.
 
 Verification: original callback failed the UTM assertion; 17 focused local Node assertions passed against the exact proposed callback; committed Vitest regression covers privacy and current landing token handling. Full GitHub CI, Preview and live verification pending. No production change.
+
+## FCSO-08 — Who owns a decision made by an AI agent?
+State: review
+Owner: Codex
+Branch: codex/fast-code-slow-org-08
+Scope: approved article 08 only, series index, sitemap projection and decision record. Verify Code Factory A–C rescoring, existing diagnostic attribution, CI, rendered Preview and production.
