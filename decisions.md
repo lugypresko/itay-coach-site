@@ -436,3 +436,9 @@ This file is the project’s single append-only decision record. New decisions a
 - Context: PLANS.md FCSO-08, approved PR #32 series template, https://github.com/lugypresko/codefactory/blob/256da846fcbd8a467350ca73c070ea0631541d8d/evidence/lc0-final/SUMMARY.md and https://github.com/lugypresko/codefactory/blob/256da846fcbd8a467350ca73c070ea0631541d8d/task/TASK.md.
 - Address who can help engineering leaders delegate AI decisions. Use Itay’s Code Factory sandbox A–C and their v1.4 offline delivery rescore. The 7/12 adversarial cases are separate from the three escalations. Role assignments and pricing dilemma are proposals, with no client claims.
 - Owner authorized one article after CI and Preview checks. Include series link, sitemap and diagnostic with fcso_08.
+
+
+## 2026-12-31 — Fast Code. Slow Org. descriptive URL migration
+- Context: PLANS.md EXP-002 descriptive URL migration; owner approval for issues 02–05; Search Console URL inspections and web landing-page report Nov 30–Dec 28; https://developers.google.com/search/docs/crawling-indexing/url-structure and https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes.
+- Decision: use four descriptive canonical URLs, exact permanent 301 redirects from old numbered routes with query preservation, original visible article titles and content, descriptive metadata and Article JSON-LD linked to existing person and organization IDs. Use the shared discovery projection; preserve stable diagnostic article_id tokens independent of URL. No new infrastructure, permissions or analytics changes.
+- Evidence: no returned performance rows for these four URLs; 02 is indexed, 04 discovered but not indexed, 03 and 05 unknown. Keyword choices reflect article content and intent, not measured demand or a guarantee of ranking. CI, Preview and live redirect verification precede scoped release. Issues 01 and 06–08 remain unchanged.

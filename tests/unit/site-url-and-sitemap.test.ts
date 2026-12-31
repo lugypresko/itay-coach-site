@@ -92,6 +92,22 @@ describe("robots and sitemap", () => {
       expect(sitemapPathnames).toContain(pathname);
       expect(llmsRoutes).toContain(pathname);
     }
+    expect(sitemapPathnames).toContain("/fast-code-slow-org/code-review-bottleneck");
+    expect(llmsRoutes).toContain("/fast-code-slow-org/code-review-bottleneck");
+    expect(sitemapPathnames).not.toContain("/fast-code-slow-org/02");
+    expect(llmsRoutes).not.toContain("/fast-code-slow-org/02");
+    expect(sitemapPathnames).toContain("/fast-code-slow-org/ai-agent-vs-engineer-cost");
+    expect(llmsRoutes).toContain("/fast-code-slow-org/ai-agent-vs-engineer-cost");
+    expect(sitemapPathnames).not.toContain("/fast-code-slow-org/03");
+    expect(llmsRoutes).not.toContain("/fast-code-slow-org/03");
+    expect(sitemapPathnames).toContain("/fast-code-slow-org/ai-agent-supervision-cost");
+    expect(llmsRoutes).toContain("/fast-code-slow-org/ai-agent-supervision-cost");
+    expect(sitemapPathnames).not.toContain("/fast-code-slow-org/04");
+    expect(llmsRoutes).not.toContain("/fast-code-slow-org/04");
+    expect(sitemapPathnames).toContain("/fast-code-slow-org/engineering-productivity-vs-business-outcomes");
+    expect(llmsRoutes).toContain("/fast-code-slow-org/engineering-productivity-vs-business-outcomes");
+    expect(sitemapPathnames).not.toContain("/fast-code-slow-org/05");
+    expect(llmsRoutes).not.toContain("/fast-code-slow-org/05");
     for (const pathname of ["/entities", "/pillars", "/clusters", "/frameworks", "/case-studies", "/faqs", "/glossary"]) {
       expect(sitemapPathnames).not.toContain(pathname);
       expect(llmsRoutes).not.toContain(pathname);

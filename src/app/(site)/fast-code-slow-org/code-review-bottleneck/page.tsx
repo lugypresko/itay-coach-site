@@ -2,16 +2,40 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "The fastest code in your company is waiting for review.",
-  description: "Find out where pull requests wait. Use five merged changes and a 20-minute exercise to separate preparation, review and release delays.",
-  alternates: { canonical: "https://itayfoyerstein.com/fast-code-slow-org/02" },
+  title: "How to Find and Fix a Code Review Bottleneck",
+  description: "Use five merged pull requests to separate preparation, review and release delays in a 20-minute exercise.",
+  alternates: { canonical: "https://itayfoyerstein.com/fast-code-slow-org/code-review-bottleneck" },
   robots: { index: true, follow: true },
-  openGraph: { title: "The fastest code in your company is waiting for review.", description: "Find out where pull requests wait. Use five merged changes and a 20-minute exercise to separate preparation, review and release delays.", url: "https://itayfoyerstein.com/fast-code-slow-org/02", type: "article", siteName: "The Push", images: [{ url: "/og-default.png", width: 1200, height: 630 }] },
+  openGraph: { title: "How to Find and Fix a Code Review Bottleneck", description: "Use five merged pull requests to separate preparation, review and release delays in a 20-minute exercise.", url: "https://itayfoyerstein.com/fast-code-slow-org/code-review-bottleneck", type: "article", siteName: "The Push", images: [{ url: "/og-default.png", width: 1200, height: 630 }] },
 };
 
 export default function Article() {
   return (
     <article className="fcso">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": "https://itayfoyerstein.com/fast-code-slow-org/code-review-bottleneck#article",
+        "headline": "The fastest code in your company is waiting for review.",
+        "description": "Use five merged pull requests to separate preparation, review and release delays in a 20-minute exercise.",
+        "url": "https://itayfoyerstein.com/fast-code-slow-org/code-review-bottleneck",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://itayfoyerstein.com/fast-code-slow-org/code-review-bottleneck"
+        },
+        "author": {
+          "@type": "Person",
+          "@id": "https://itayfoyerstein.com/#itay",
+          "name": "Itay Foyerstein",
+          "url": "https://itayfoyerstein.com/about"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://itayfoyerstein.com/entities/the-push#organization",
+          "name": "The Push"
+        },
+        "inLanguage": "en"
+      }) }} />
       <style>{`.fcso{margin:0 auto;padding:5vw 6vw;max-width:720px;background:#faf9f3;color:#142e27;font:20px/1.55 Georgia,serif}.fcso .series-label,.fcso h1,.fcso h2,.fcso figure,.fcso .author-line{font-family:Arial,sans-serif}.fcso .series-label,.fcso .author-line{font-size:15px}.fcso .series-label{border-bottom:2px solid;padding-bottom:16px;letter-spacing:1px}.fcso h1{font-size:clamp(38px,6vw,64px);line-height:1.03;letter-spacing:-.045em}.fcso h2{line-height:1.14;margin-top:1.6em;font-size:29px}.fcso figure{margin:32px 0;background:#153b32;color:white;padding:24px;font-size:16px;border-radius:12px}.fcso .row{display:flex;margin:8px 0 17px;font-weight:bold}.fcso .row span{background:#d2fa74;color:#153b32;text-align:center;padding:10px 0}.fcso .row b{background:#b7d7ce;color:#153b32;text-align:center;padding:10px 0}.fcso figcaption{font-size:14px}.fcso a{color:#126452}.fcso .author-line{border-top:1px solid;padding-top:14px}.fcso li{margin-bottom:12px}.fcso aside{background:#e9f2d7;padding:22px;margin:30px 0}.fcso table{width:100%;table-layout:fixed;border-collapse:collapse;font:17px/1.45 Arial,sans-serif;margin:24px 0}.fcso th,.fcso td{padding:12px 8px;vertical-align:top;text-align:left;border-bottom:1px solid #b7d7ce;overflow-wrap:anywhere}.fcso thead th{background:#153b32;color:white}.fcso th:first-child{width:43%}@media print{.fcso figure,.fcso aside{break-inside:avoid;print-color-adjust:exact}.fcso h2{break-after:avoid}}`}</style>
       <div className="series-label"><Link href="/fast-code-slow-org">THE PUSH / FAST CODE. SLOW ORG.</Link> · 02 OF 20</div>
       <h1>The fastest code in your company is waiting for review.</h1>

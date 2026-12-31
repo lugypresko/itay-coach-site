@@ -61,10 +61,10 @@ function reviewedDate(pathname: string, source?: Date) {
   if (pathname === "/fast-code-slow-org" || pathname === "/fast-code-slow-org/08") return new Date("2026-12-30T00:00:00Z");
   if (pathname === "/fast-code-slow-org/07") return new Date("2026-12-28T00:00:00Z");
   if (pathname === "/fast-code-slow-org/06") return new Date("2026-12-26T00:00:00Z");
-  if (pathname === "/fast-code-slow-org/05") return new Date("2026-12-22T00:00:00Z");
-  if (pathname === "/fast-code-slow-org/04") return new Date("2026-12-20T00:00:00Z");
-  if (pathname === "/fast-code-slow-org/03") return new Date("2026-12-18T00:00:00Z");
-  if (pathname === "/fast-code-slow-org/02" || answerPaths.includes(pathname)) return new Date("2026-12-16T00:00:00Z");
+  if (pathname === "/fast-code-slow-org/engineering-productivity-vs-business-outcomes") return new Date("2026-12-22T00:00:00Z");
+  if (pathname === "/fast-code-slow-org/ai-agent-supervision-cost") return new Date("2026-12-20T00:00:00Z");
+  if (pathname === "/fast-code-slow-org/ai-agent-vs-engineer-cost") return new Date("2026-12-18T00:00:00Z");
+  if (pathname === "/fast-code-slow-org/code-review-bottleneck" || answerPaths.includes(pathname)) return new Date("2026-12-16T00:00:00Z");
   if (pathname === "/fast-code-slow-org/01") return new Date("2026-12-14T00:00:00Z");
   if (!revisedRoutes.has(pathname)) return source;
   return source && source > revisionDate ? source : revisionDate;
@@ -86,10 +86,10 @@ export const indexableFixedPathnames = new Set([
   ...answerPaths,
   "/fast-code-slow-org",
   "/fast-code-slow-org/01",
-  "/fast-code-slow-org/02",
-  "/fast-code-slow-org/03",
-  "/fast-code-slow-org/04",
-  "/fast-code-slow-org/05",
+  "/fast-code-slow-org/code-review-bottleneck",
+  "/fast-code-slow-org/ai-agent-vs-engineer-cost",
+  "/fast-code-slow-org/ai-agent-supervision-cost",
+  "/fast-code-slow-org/engineering-productivity-vs-business-outcomes",
   "/fast-code-slow-org/06",
   "/fast-code-slow-org/07",
   "/fast-code-slow-org/08",
@@ -113,10 +113,10 @@ export const fixedPublicationSurfaceRoutes: FixedPublicationSurfaceRoute[] = [
   ...answerPaths,
   "/fast-code-slow-org",
   "/fast-code-slow-org/01",
-  "/fast-code-slow-org/02",
-  "/fast-code-slow-org/03",
-  "/fast-code-slow-org/04",
-  "/fast-code-slow-org/05",
+  "/fast-code-slow-org/code-review-bottleneck",
+  "/fast-code-slow-org/ai-agent-vs-engineer-cost",
+  "/fast-code-slow-org/ai-agent-supervision-cost",
+  "/fast-code-slow-org/engineering-productivity-vs-business-outcomes",
   "/fast-code-slow-org/06",
   "/fast-code-slow-org/07",
   "/fast-code-slow-org/08",
