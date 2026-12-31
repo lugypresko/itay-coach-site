@@ -5034,7 +5034,7 @@ Scope: approved article 08 only, series index, sitemap projection and decision r
 
 
 ## EXP-002 — Fast Code. Slow Org. descriptive URL migration (2026-12-31)
-State: `in_progress`
+State: `review`
 Owner: Codex
 Lane: scoped article URL migration; isolated branch seo/fcso-descriptive-urls-2026-12-31
 Goal: Make issues 02–05 understandable to readers and discovery engines without losing existing links or diagnostic attribution. Target intents: code review bottleneck, cost per accepted AI change, senior AI supervision time, engineering productivity versus business outcomes. Entity: Itay Foyerstein / The Push.
@@ -5043,3 +5043,5 @@ Scope: exactly 02–05 canonical routes, their metadata and article schema, perm
 Files expected: next.config.mjs, src/app/(site)/fast-code-slow-org/{02,03,04,05,matching new slugs,page.tsx}, src/lib/publication-surface-projection.ts, tests/unit/site-url-and-sitemap.test.ts, a focused redirect/metadata test, PLANS.md, decisions.md. Other verified current internal references only if required.
 Data contracts and agent permissions affected: none.
 Acceptance: old routes return permanent redirect to corresponding new URL, query preserved, new pages return indexable 200 self-canonical with aligned OG/schema. New URLs only in index, sitemap and llms.txt. All four CTA IDs unchanged. Typecheck, lint, test, build and rendered Preview pass before scoped production merge; verify live after deployment. Monitor Search Console recrawl, not immediate ranking.
+
+Verification: existing article body from <style> onward byte-identical for all four; checked 37 relevant source files, series references, shared projection, old routes removed, exact 301 rules and unchanged CTA IDs. CI and rendered Preview pending. PR #45 remains separate; it will need adaptation to the new article 03 route before its own release.

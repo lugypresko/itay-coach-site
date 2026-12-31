@@ -28,19 +28,19 @@ export default function Series() {
       </h2>
       <p>Map the handoffs between a green build and the first customer who can use the change.</p>
       <h2 style={{ fontSize: 28, marginTop: 48, lineHeight: 1.25 }}>
-        <Link href="/fast-code-slow-org/05">05 · More commits. Same business results.</Link>
+        <Link href="/fast-code-slow-org/engineering-productivity-vs-business-outcomes">05 · More commits. Same business results.</Link>
       </h2>
       <p>Trace five production changes to one customer outcome in a 25-minute review.</p>
       <h2 style={{ fontSize: 28, marginTop: 48, lineHeight: 1.25 }}>
-        <Link href="/fast-code-slow-org/04">04 · Your best engineer just became an AI babysitter.</Link>
+        <Link href="/fast-code-slow-org/ai-agent-supervision-cost">04 · Your best engineer just became an AI babysitter.</Link>
       </h2>
       <p>Use your next one-on-one to find which AI review requests need a senior engineer’s judgment.</p>
       <h2 style={{ fontSize: 28, marginTop: 48, lineHeight: 1.25 }}>
-        <Link href="/fast-code-slow-org/03">03 · Your AI agent costs $1. Your engineer costs $150. Who’s doing the work?</Link>
+        <Link href="/fast-code-slow-org/ai-agent-vs-engineer-cost">03 · Your AI agent costs $1. Your engineer costs $150. Who’s doing the work?</Link>
       </h2>
       <p>Compare the cost of one accepted change, including each retry and every minute of review.</p>
       <h2 style={{ fontSize: 28, marginTop: 48, lineHeight: 1.25 }}>
-        <Link href="/fast-code-slow-org/02">02 · The fastest code in your company is waiting for review.</Link>
+        <Link href="/fast-code-slow-org/code-review-bottleneck">02 · The fastest code in your company is waiting for review.</Link>
       </h2>
       <p>Use five pull requests to find out when a reviewer could first have acted.</p>
       <h2 style={{ fontSize: 28, marginTop: 48, lineHeight: 1.25 }}>
