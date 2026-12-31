@@ -5031,3 +5031,15 @@ State: review
 Owner: Codex
 Branch: codex/fast-code-slow-org-08
 Scope: approved article 08 only, series index, sitemap projection and decision record. Verify Code Factory A–C rescoring, existing diagnostic attribution, CI, rendered Preview and production.
+
+
+## EXP-002 — Fast Code. Slow Org. descriptive URL migration (2026-12-31)
+State: `in_progress`
+Owner: Codex
+Lane: scoped article URL migration; isolated branch seo/fcso-descriptive-urls-2026-12-31
+Goal: Make issues 02–05 understandable to readers and discovery engines without losing existing links or diagnostic attribution. Target intents: code review bottleneck, cost per accepted AI change, senior AI supervision time, engineering productivity versus business outcomes. Entity: Itay Foyerstein / The Push.
+Evidence: Search Console web results Nov 30–Dec 28 contain no rows for 02–05. URL Inspection: 02 submitted and indexed (Dec 30); 04 discovered, not indexed; 03 and 05 unknown. No claim of keyword volume or guaranteed ranking. Google Search Central URL structure and site-move guidance.
+Scope: exactly 02–05 canonical routes, their metadata and article schema, permanent one-hop redirects preserving query parameters, series links, existing publication projection/sitemap/llms.txt, regression tests and decision log. Preserve article copy, original H1, source references, fcso_02–05 diagnostic CTA IDs and publication gates. No changes to 01, 06–08, diagnostic, analytics, or other pending PRs; future publication instructions should use descriptive slugs without changing stable numerical attribution.
+Files expected: next.config.mjs, src/app/(site)/fast-code-slow-org/{02,03,04,05,matching new slugs,page.tsx}, src/lib/publication-surface-projection.ts, tests/unit/site-url-and-sitemap.test.ts, a focused redirect/metadata test, PLANS.md, decisions.md. Other verified current internal references only if required.
+Data contracts and agent permissions affected: none.
+Acceptance: old routes return permanent redirect to corresponding new URL, query preserved, new pages return indexable 200 self-canonical with aligned OG/schema. New URLs only in index, sitemap and llms.txt. All four CTA IDs unchanged. Typecheck, lint, test, build and rendered Preview pass before scoped production merge; verify live after deployment. Monitor Search Console recrawl, not immediate ranking.
