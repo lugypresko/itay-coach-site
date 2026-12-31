@@ -36,6 +36,10 @@ export async function generateMetadata({ params }: SectionPageProps) {
     alternates: {
       canonical: `/${section}`,
     },
+    // Section hubs are taxonomy pages with no content of their own, so the
+    // publication gate keeps them out of the sitemap. They stay crawlable to
+    // pass link equity to their child pages.
+    robots: { index: false, follow: true },
   };
 }
 
