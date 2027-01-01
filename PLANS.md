@@ -5047,7 +5047,7 @@ Acceptance: old routes return permanent redirect to corresponding new URL, query
 Verification: existing article body from <style> onward byte-identical for all four; checked 37 relevant source files, series references, shared projection, old routes removed, exact 301 rules and unchanged CTA IDs. CI and rendered Preview pending. PR #45 remains separate; it will need adaptation to the new article 03 route before its own release.
 
 ## FCSO-09 — The hidden AI tax nobody put in the budget.
-State: in_progress
+State: review
 Owner: Codex
 Lane: editorial series, codex/fast-code-slow-org-09
 Goal: Help engineering leaders budget for recurring AI verification work and identify ownership gaps.
